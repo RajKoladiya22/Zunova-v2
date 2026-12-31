@@ -59,6 +59,11 @@ body {
   outline-offset: 3px;
 }
 
+.bg-deep :focus-visible,
+.bg-teal :focus-visible {
+  outline-color: #cbbcd2;
+}
+
 .strand-bg {
   background-color: #00423f;
   background-image: url("/brand/pattern-strand.png");
@@ -1121,7 +1126,7 @@ body {
 }
 
 .sol-feature {
-  opacity: 0.55;
+  opacity: 0.8;
   transition: opacity 0.35s ease;
 }
 

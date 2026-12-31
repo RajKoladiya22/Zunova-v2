@@ -240,7 +240,7 @@ export function SolutionsShowcase({ t }: { t: Copy }) {
                   {step.products.map(([name, purpose, body]) => (
                     <article key={`${step.title}-${name}`}>
                       <h4 className="heading text-[1.15rem]">{name}</h4>
-                      <p className="mt-1 text-sm font-semibold" style={{ color: "#A14C77" }}>
+                      <p className="mt-1 text-sm font-semibold" style={{ color: theme.accent }}>
                         {purpose}
                       </p>
                       <p className="mt-1 max-w-[36em]" style={{ color: theme.muted }}>

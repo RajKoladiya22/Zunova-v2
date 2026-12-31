@@ -61,6 +61,7 @@ function subscribeLang() {
 export function WaitlistApp() {
   const detected = useSyncExternalStore(subscribeLang, detectLang, () => "en" as Lang);
   const [override, setOverride] = useState<Lang | null>(null);
+  const [joined, setJoined] = useState(false);
   const lang = override ?? detected;
   const t = TEXT[lang];
 
@@ -79,7 +80,7 @@ export function WaitlistApp() {
       </a>
       <Header t={t} lang={lang} onLang={setOverride} />
       <main className="flex-1">
-        <Hero t={t} />
+        <Hero t={t} onJoined={() => setJoined(true)} />
         <Solutions t={t} />
         <Why t={t} />
         <Day t={t} />
@@ -89,8 +90,7 @@ export function WaitlistApp() {
         <Privacy t={t} />
       </main>
       <Footer t={t} />
-      <MobileBar t={t} />
-      <InstallBanner t={t} />
+      {joined ? null : <MobileBar t={t} />}
     </div>
   );
 }
@@ -143,7 +143,7 @@ function Header({
   );
 }
 
-function Hero({ t }: { t: Copy }) {
+function Hero({ t, onJoined }: { t: Copy; onJoined: () => void }) {
   return (
     <section id="top" className="relative overflow-hidden bg-deep text-white">
       <HeroStrand />
@@ -162,14 +162,15 @@ function Hero({ t }: { t: Copy }) {
           />
           <p className="mt-8 max-w-[40em] text-sm text-lilac">{t.noteHealth}</p>
         </div>
-        <WaitlistForm t={t} />
+        <WaitlistForm t={t} onJoined={onJoined} />
       </div>
     </section>
   );
 }
 
-function WaitlistForm({ t }: { t: Copy }) {
+function WaitlistForm({ t, onJoined }: { t: Copy; onJoined: () => void }) {
   const doneRef = useRef<HTMLDivElement>(null);
+  const detailsRef = useRef<HTMLDetailsElement>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
@@ -209,6 +210,17 @@ function WaitlistForm({ t }: { t: Copy }) {
     const next = validate();
     setErrors(next);
     if (Object.keys(next).length) {
+      if (next.research) {
+        if (detailsRef.current) detailsRef.current.open = true;
+        const researchBox = document.getElementById("research-ok");
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        researchBox?.scrollIntoView({
+          block: "center",
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
+        researchBox?.focus();
+        return;
+      }
       const first = next.name ? "name" : next.phone ? "phone" : next.email ? "email" : "ok";
       document.getElementById(first)?.focus();
       return;
@@ -245,6 +257,7 @@ function WaitlistForm({ t }: { t: Copy }) {
       }
       setFlight(null);
       setDone(data.preview ? "preview" : "saved");
+      onJoined();
       requestAnimationFrame(() => doneRef.current?.focus());
     } catch {
       setFlight(null);
@@ -316,7 +329,7 @@ function WaitlistForm({ t }: { t: Copy }) {
         inputMode="email"
       />
 
-      <details className="mt-5 rounded-[22px] bg-mist px-4 py-3">
+      <details ref={detailsRef} className="mt-5 rounded-[22px] bg-mist px-4 py-3">
         <summary className="cursor-pointer heading text-lg">
           {t.researchH}
         </summary>
@@ -367,7 +380,7 @@ function WaitlistForm({ t }: { t: Copy }) {
                   type="checkbox"
                   checked={needs.includes(key)}
                   onChange={() => toggleNeed(key)}
-                  className="h-5 w-5 accent-teal"
+                  className="h-[22px] w-[22px] shrink-0 accent-teal"
                 />
                 {t[key]}
               </label>
@@ -376,14 +389,21 @@ function WaitlistForm({ t }: { t: Copy }) {
         </fieldset>
         <label className="mt-3 flex cursor-pointer items-start gap-3 text-sm">
           <input
+            id="research-ok"
             type="checkbox"
             checked={researchConsent}
             onChange={(event) => setResearchConsent(event.target.checked)}
-            className="mt-1 h-5 w-5 accent-teal"
+            className="mt-1 h-[22px] w-[22px] shrink-0 accent-teal"
+            aria-invalid={Boolean(errors.research)}
+            aria-describedby={errors.research ? "e-research" : undefined}
           />
           <span>{t.researchConsent}</span>
         </label>
-        {errors.research ? <p className="mt-2 text-sm font-semibold text-plum">{errors.research}</p> : null}
+        {errors.research ? (
+          <p id="e-research" role="alert" className="mt-2 text-sm font-semibold text-plum">
+            {errors.research}
+          </p>
+        ) : null}
       </details>
 
       <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm">
@@ -392,7 +412,7 @@ function WaitlistForm({ t }: { t: Copy }) {
           type="checkbox"
           checked={consent}
           onChange={(event) => setConsent(event.target.checked)}
-          className="mt-1 h-5 w-5 accent-teal"
+          className="mt-1 h-[22px] w-[22px] shrink-0 accent-teal"
           aria-invalid={Boolean(errors.consent)}
           aria-describedby="e-ok"
         />
@@ -404,7 +424,7 @@ function WaitlistForm({ t }: { t: Copy }) {
         </span>
       </label>
       {errors.consent ? (
-        <p id="e-ok" className="mt-1 text-sm font-semibold text-plum">
+        <p id="e-ok" role="alert" className="mt-1 text-sm font-semibold text-plum">
           {errors.consent}
         </p>
       ) : null}
@@ -460,10 +480,10 @@ function Field({
         inputMode={inputMode}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `e-${id}` : undefined}
-        className="mt-1.5 h-[50px] w-full rounded-[14px] border-[1.5px] border-lilac bg-mist px-3.5 text-base text-deep"
+        className="mt-1.5 h-[50px] w-full rounded-[14px] border-[1.5px] border-[#7F5876] bg-mist px-3.5 text-base text-deep aria-invalid:border-2 aria-invalid:border-[#A14C77]"
       />
       {error ? (
-        <p id={`e-${id}`} className="mt-1 text-sm font-semibold text-plum">
+        <p id={`e-${id}`} role="alert" className="mt-1 text-sm font-semibold text-plum">
           {error}
         </p>
       ) : null}
@@ -493,7 +513,7 @@ function Select({
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-1.5 h-[50px] w-full rounded-[14px] border-[1.5px] border-lilac bg-white px-3 text-base text-deep"
+        className="mt-1.5 h-[50px] w-full rounded-[14px] border-[1.5px] border-[#7F5876] bg-white px-3 text-base text-deep aria-invalid:border-2 aria-invalid:border-[#A14C77]"
       >
         <option value="">—</option>
         {options.map(([key, text]) => (
@@ -730,53 +750,3 @@ function MobileBar({ t }: { t: Copy }) {
   );
 }
 
-function InstallBanner({ t }: { t: Copy }) {
-  const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(null);
-  const [hidden, setHidden] = useState(true);
-
-  useEffect(() => {
-    if (window.matchMedia("(display-mode: standalone)").matches) return;
-    if (window.localStorage.getItem("zinstall") === "no") return;
-    const onPrompt = (event: Event) => {
-      event.preventDefault();
-      setPromptEvent(event as BeforeInstallPromptEvent);
-      setHidden(false);
-    };
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
-  }, []);
-
-  if (hidden || !promptEvent) return null;
-
-  return (
-    <div className="fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 rounded-[24px] bg-deep p-4 text-white md:bottom-6 md:left-auto md:right-6 md:w-[360px]">
-      <p className="text-sm">{t.install}</p>
-      <div className="mt-3 flex gap-2">
-        <button
-          type="button"
-          className="min-h-11 flex-1 cursor-pointer rounded-full bg-lilac px-4 text-sm font-semibold text-deep"
-          onClick={async () => {
-            await promptEvent.prompt();
-            setHidden(true);
-          }}
-        >
-          {t.installBtn}
-        </button>
-        <button
-          type="button"
-          className="min-h-11 cursor-pointer rounded-full px-4 text-sm"
-          onClick={() => {
-            window.localStorage.setItem("zinstall", "no");
-            setHidden(true);
-          }}
-        >
-          {t.dismiss}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-type BeforeInstallPromptEvent = Event & {
-  prompt: () => Promise<void>;
-};

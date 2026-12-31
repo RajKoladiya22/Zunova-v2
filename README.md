@@ -17,13 +17,13 @@ Until `GOOGLE_SCRIPT_URL` is set, the form stays in preview mode and does not sa
 
 ## Connect Google Sheets and Gmail
 
-1. Open the Google Sheet `1Dc2H9uYYSWZb5LFiwYLCezW7DXtuXJ7aO3dlh8qrljE`.
+1. Open the Google Sheet ``.
 2. In the Sheet, open **Extensions → Apps Script**.
 3. Replace the default code with `google-apps-script/Code.gs`.
 4. Open **Project Settings** and paste `google-apps-script/appsscript.json` into the manifest if you want the listed scopes.
 5. In **Project Settings → Script properties**, you can set:
-   - `NOTIFY_EMAIL` = `info@zunovacare.com, koladiyaraj22@gmail.com`
-   - `SPREADSHEET_ID` = `1Dc2H9uYYSWZb5LFiwYLCezW7DXtuXJ7aO3dlh8qrljE`
+   - `NOTIFY_EMAIL` = ` , `
+   - `SPREADSHEET_ID` = ``
    The script already uses these values if the properties are empty.
 6. Click **Deploy → New deployment → Web app**.
    - Execute as: **Me**
