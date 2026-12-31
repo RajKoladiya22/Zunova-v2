@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
-  return isPathLang(lang) ? pageMetadata(lang) : {};
+  return isPathLang(lang) ? pageMetadata(lang) : { title: "Page not found | Zunova" };
 }
 
 export default async function LanguageHome({ params }: PageProps<"/[lang]">) {

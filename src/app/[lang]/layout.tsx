@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { notFound } from "next/navigation";
 import { RegisterPwa } from "@/components/RegisterPwa";
 import { INDIC_FONT } from "@/fonts/indic";
 import { redHatDisplay, redHatText } from "@/fonts/red-hat";
@@ -15,16 +14,17 @@ export function generateStaticParams() {
   return LANGS.filter((item) => item.id !== "en").map((item) => ({ lang: item.id }));
 }
 
-// Root layout for /hi, /gu, /mr, /pa, /ml, /ta and /te. Any other address that lands
-// here gets the site's 404 page.
+// Root layout for /hi, /gu, /mr, /pa, /ml, /ta and /te. An address like /xyz also lands
+// here: the layout then renders a plain English shell and the page shows the 404 inside it
+// (a layout that throws notFound() itself would leave Next.js's unbranded 404).
 export default async function LanguageLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
-  if (!isPathLang(lang)) notFound();
+  const known = isPathLang(lang);
 
   return (
     <html
-      lang={langInfo(lang).tag}
-      className={`${redHatDisplay.variable} ${redHatText.variable} ${INDIC_FONT[lang].variable} h-full antialiased`}
+      lang={known ? langInfo(lang).tag : "en-IN"}
+      className={`${redHatDisplay.variable} ${redHatText.variable} ${known ? INDIC_FONT[lang].variable : ""} h-full antialiased`}
     >
       <body className="min-h-full font-sans">
         {children}
