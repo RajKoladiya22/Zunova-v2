@@ -8,10 +8,7 @@ const PROBLEM_ICONS = {
   plate: "/problems_icons/plate.png",
   morning: "/problems_icons/morning.png",
   fluids: "/problems_icons/fliides.png",
-  meals: "/problems_icons/meals.png",
-  gut: "/problems_icons/gut.png",
   office: "/problems_icons/office.png",
-  strength: "/problems_icons/strength.png",
 } as const;
 
 type Card = {
@@ -53,36 +50,12 @@ export function ProblemsBento({ t }: { t: Copy }) {
       body: t.why4p,
     },
     {
-      slot: "problem-meal",
-      icon: PROBLEM_ICONS.meals,
-      chip: t.why3k,
-      title: t.why3,
-      summary: t.why3s,
-      body: t.why3p,
-    },
-    {
-      slot: "problem-gut",
-      icon: PROBLEM_ICONS.gut,
-      chip: t.why5k,
-      title: t.why5,
-      summary: t.why5s,
-      body: t.why5p,
-    },
-    {
       slot: "problem-office",
       icon: PROBLEM_ICONS.office,
       chip: t.why7k,
       title: t.why7,
       summary: t.why7s,
       body: t.why7p,
-    },
-    {
-      slot: "problem-strength",
-      icon: PROBLEM_ICONS.strength,
-      chip: t.why8k,
-      title: t.why8,
-      summary: t.why8s,
-      body: t.why8p,
     },
   ];
 

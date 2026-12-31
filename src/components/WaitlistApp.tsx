@@ -80,7 +80,7 @@ export function WaitlistApp() {
       </a>
       <Header t={t} lang={lang} onLang={setOverride} />
       <main className="flex-1">
-        <Hero t={t} onJoined={() => setJoined(true)} />
+        <Hero t={t} lang={lang} onJoined={() => setJoined(true)} />
         <Solutions t={t} />
         <Why t={t} />
         <Day t={t} />
@@ -106,7 +106,7 @@ function Header({
 }) {
   return (
     <header className="sticky top-0 z-40 bg-deep pt-[env(safe-area-inset-top)] text-white">
-      <div className="mx-auto flex w-full max-w-[1240px] items-center justify-between gap-3 px-5 py-4 sm:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-3 px-5 sm:px-8 lg:h-20">
         <a href="#top" className="inline-flex min-h-11 items-center" aria-label="Zunova">
           <Logo tone="dark" priority />
         </a>
@@ -143,28 +143,68 @@ function Header({
   );
 }
 
-function Hero({ t, onJoined }: { t: Copy; onJoined: () => void }) {
+function Hero({ t, lang, onJoined }: { t: Copy; lang: Lang; onJoined: () => void }) {
+  const indic = lang !== "en";
+  const proofs = [t.proof1, t.proof2, t.proof3];
+
   return (
-    <section id="top" className="relative overflow-hidden bg-deep text-white">
-      <HeroStrand />
-      <div className="relative mx-auto grid w-full max-w-[1240px] gap-10 px-5 py-14 sm:px-8 lg:min-h-[640px] lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,460px)] lg:items-center lg:gap-14 lg:py-20">
-        <div className="max-w-xl">
-          <p className="mb-8 text-sm font-semibold tracking-wide text-lilac">{t.soon}</p>
-          <p className="display text-[clamp(2.7rem,6.6vw,4.8rem)] text-white">{t.tag}</p>
-          <h1 className="heading mt-8 max-w-[18em] text-[clamp(1.45rem,2.3vw,1.85rem)] text-white">
-            {t.h1}
-          </h1>
-          <p className="mt-4 max-w-[34em] text-mist">{t.sub}</p>
-          <JoinLink
-            href="#join"
-            label={t.go}
-            className="mt-10 hidden min-h-12 cursor-pointer items-center rounded-full bg-lilac px-7 text-base font-semibold text-plum hover:bg-white md:inline-flex"
-          />
-          <p className="mt-8 max-w-[40em] text-sm text-lilac">{t.noteHealth}</p>
+    <>
+      <section id="top" className="relative overflow-hidden bg-deep text-white">
+        <HeroStrand />
+        <div className="relative mx-auto grid w-full max-w-[1240px] gap-5 px-5 pb-8 pt-5 sm:px-8 lg:min-h-[640px] lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,460px)] lg:items-center lg:gap-x-14 lg:gap-y-8 lg:py-20">
+          <div className="max-w-xl">
+            <p className="mb-3 text-sm font-semibold tracking-wide text-lilac lg:mb-6">{t.soon}</p>
+            <h1
+              className="heading max-w-[14em] text-white"
+              style={{
+                fontSize: "clamp(2.125rem, 1.35rem + 3.3vw, 3.5rem)",
+                lineHeight: indic ? 1.25 : 1.1,
+                letterSpacing: indic ? 0 : "-0.02em",
+              }}
+            >
+              {t.h1}
+            </h1>
+            <p className="mt-3 max-w-[34em] text-[17px] leading-[1.5] text-mist lg:mt-4 lg:text-[20px]">{t.sub}</p>
+            <p className="mt-4 hidden text-[14px] font-semibold text-lilac lg:block">{t.tag}</p>
+            <JoinLink
+              href="#join"
+              label={t.go}
+              className="mt-10 hidden min-h-12 cursor-pointer items-center rounded-full bg-lilac px-7 text-base font-semibold text-plum hover:bg-white lg:inline-flex"
+            />
+          </div>
+          <WaitlistForm t={t} onJoined={onJoined} />
+          <p className="max-w-[40em] text-sm text-lilac lg:col-span-2">{t.noteHealth}</p>
         </div>
-        <WaitlistForm t={t} onJoined={onJoined} />
-      </div>
-    </section>
+      </section>
+      <ul className="mx-auto grid w-full max-w-[1240px] gap-3 px-5 py-6 sm:px-8 lg:grid-cols-3 lg:gap-6 lg:py-8">
+        {proofs.map((proof) => (
+          <li key={proof} className="flex items-start gap-3 text-[15px] font-medium text-deep lg:text-base">
+            <CheckMark />
+            <span>{proof}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function CheckMark() {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      className="mt-0.5 h-5 w-5 shrink-0 text-teal"
+      aria-hidden="true"
+    >
+      <circle cx="10" cy="10" r="9" fill="currentColor" opacity="0.12" />
+      <path
+        d="M6 10.2 8.6 12.8 14 7.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 

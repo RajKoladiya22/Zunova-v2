@@ -309,8 +309,7 @@ body {
   }
 
   .problem-protein,
-  .problem-meal,
-  .problem-strength {
+  .problem-office {
     grid-column: span 2;
   }
 }
@@ -336,24 +335,9 @@ body {
     grid-row: 1;
   }
 
-  .problem-meal {
+  .problem-office {
     grid-column: 3 / span 2;
     grid-row: 2;
-  }
-
-  .problem-gut {
-    grid-column: 1;
-    grid-row: 3;
-  }
-
-  .problem-office {
-    grid-column: 2;
-    grid-row: 3;
-  }
-
-  .problem-strength {
-    grid-column: 3 / span 2;
-    grid-row: 3;
   }
 
   .problem-card.is-featured {
