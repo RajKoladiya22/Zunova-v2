@@ -50,9 +50,15 @@ npm start
 
 ## Languages
 
-English at `/`, Hindi at `/hi` and Gujarati at `/gu`. Each is a separate server-rendered page with its own root layout in `src/app/(en)`, `(hi)` and `(gu)`, so each has the right `<html lang>`, title, description and fonts. The header switch links between them and keeps UTM tags. Old `?lang=hi` and `?lang=gu` links redirect to `/hi` and `/gu`.
+English is at `/`. Hindi, Gujarati, Marathi, Punjabi, Malayalam, Tamil and Telugu are at `/hi`, `/gu`, `/mr`, `/pa`, `/ml`, `/ta` and `/te`. English has its own root layout in `src/app/(en)`; the other seven share `src/app/[lang]`, which is built ahead of time for each language. Every page has its own `<html lang>`, title, description, hreflang links, structured data and script font.
 
-Copy for all three languages is in `src/lib/copy.ts`. Titles, descriptions, hreflang and structured data are built from it in `src/lib/seo.ts`.
+The header switch shows English, Hindi and Gujarati. The footer lists all eight languages. Both keep UTM tags. Old `?lang=hi` and `?lang=gu` links redirect to `/hi` and `/gu`, and `/en` redirects to `/`.
+
+- The list of languages is in `src/lib/langs.ts`.
+- Copy is in `src/lib/copy.ts` (English, Hindi, Gujarati) and `src/lib/translations/` (the other five). The five newer translations were drafted by AI and need a native speaker's check.
+- Titles, descriptions, hreflang and structured data are built from the copy in `src/lib/seo.ts`.
+
+To add another language: add it to `src/lib/langs.ts`, add its copy file in `src/lib/translations/` and list it in `TEXT` in `src/lib/copy.ts`, add its font in `src/fonts/indic.ts`, add it to `LANG_LABELS` in `google-apps-script/Code.gs`, and add it to the page list in `public/llms.txt`.
 
 ## Search and AI files
 

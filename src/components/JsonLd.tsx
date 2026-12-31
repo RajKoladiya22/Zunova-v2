@@ -1,4 +1,4 @@
-import type { Lang } from "@/lib/copy";
+import type { Lang } from "@/lib/langs";
 import { pageJsonLd } from "@/lib/seo";
 
 // Server-rendered structured data, as the Next.js JSON-LD guide recommends.

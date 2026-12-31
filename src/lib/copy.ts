@@ -1,10 +1,12 @@
-export type Lang = "en" | "hi" | "gu";
+import type { Lang } from "@/lib/langs";
+import { ml } from "@/lib/translations/ml";
+import { mr } from "@/lib/translations/mr";
+import { pa } from "@/lib/translations/pa";
+import { ta } from "@/lib/translations/ta";
+import { te } from "@/lib/translations/te";
 
-export const LANGS: { id: Lang; label: string; name: string; path: string }[] = [
-  { id: "en", label: "EN", name: "English", path: "/" },
-  { id: "hi", label: "हिं", name: "हिन्दी", path: "/hi" },
-  { id: "gu", label: "ગુજ", name: "ગુજરાતી", path: "/gu" },
-];
+// Server-side copy for every language. Client components get one language's copy as a
+// prop, so this file (and every translation) stays out of the browser bundle.
 
 export type Copy = {
   skip: string;
@@ -852,23 +854,9 @@ export const TEXT: Record<Lang, Copy> = {
     noteHealth:
       "આ પેજ સામાન્ય માહિતી છે. આ તબીબી સલાહ નથી. કોઈ દવા કે ભોજનમાં ફેરફાર પહેલાં તમારા ડૉક્ટર સાથે વાત કરો.",
   },
+  mr,
+  pa,
+  ml,
+  ta,
+  te,
 };
-
-// Order of the visible FAQ. The structured data uses the same list.
-export const FAQ_KEYS = [
-  ["qWhat", "aWhat"],
-  ["q1", "a1"],
-  ["qBuy", "aBuy"],
-  ["q2", "a2"],
-  ["qVeg", "aVeg"],
-  ["q3", "a3"],
-  ["q4", "a4"],
-  ["q5", "a5"],
-  ["q6", "a6"],
-  ["q7", "a7"],
-  ["q8", "a8"],
-] as const satisfies readonly (readonly [keyof Copy, keyof Copy])[];
-
-// Questions kept out of FAQ structured data and llms.txt.
-// q5 names GLP-1 medicines and is waiting for legal review.
-export const FAQ_SCHEMA_SKIP: readonly (keyof Copy)[] = ["q5"];

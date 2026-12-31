@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { FAQ_KEYS, FAQ_SCHEMA_SKIP, LANGS, TEXT, type Lang } from "@/lib/copy";
+import { TEXT } from "@/lib/copy";
+import { FAQ_KEYS, FAQ_SCHEMA_SKIP } from "@/lib/faq";
+import { LANGS, langInfo, type Lang } from "@/lib/langs";
 
 export const SITE_URL = "https://zunovacare.com";
 const EMAIL = "info@zunovacare.com";
@@ -7,11 +9,8 @@ const INSTAGRAM_URL = "https://www.instagram.com/zunova.health/";
 const OG_IMAGE = { url: "/og.png", width: 1200, height: 630 };
 const OG_ALT = "Zunova: Good nutrition, even on small meals";
 
-export const HREFLANG: Record<Lang, string> = { en: "en-IN", hi: "hi-IN", gu: "gu-IN" };
-const OG_LOCALE: Record<Lang, string> = { en: "en_IN", hi: "hi_IN", gu: "gu_IN" };
-
 export function pagePath(lang: Lang) {
-  return LANGS.find((item) => item.id === lang)?.path ?? "/";
+  return langInfo(lang).path;
 }
 
 export function pageUrl(lang: Lang) {
@@ -19,29 +18,18 @@ export function pageUrl(lang: Lang) {
   return path === "/" ? SITE_URL : `${SITE_URL}${path}`;
 }
 
-// hreflang links: every language page points to all three, plus x-default.
+// hreflang links: every language page points to every language, plus x-default (English).
 function languageAlternates(toUrl: (lang: Lang) => string) {
-  const entries = LANGS.map((item) => [HREFLANG[item.id], toUrl(item.id)]);
+  const entries = LANGS.map((item) => [item.tag, toUrl(item.id)]);
   return { ...Object.fromEntries(entries), "x-default": toUrl("en") } as Record<string, string>;
 }
 
 export const sitemapAlternates = () => languageAlternates(pageUrl);
 
-// Shared by the three root layouts.
+// Shared by the English and the other-language root layouts.
 export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: "Zunova",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
   appleWebApp: {
     capable: true,
     title: "Zunova",
@@ -68,6 +56,18 @@ export function pageMetadata(lang: Lang): Metadata {
   return {
     title: t.metaTitle,
     description: t.metaDescription,
+    // Only real pages say "index": 404 pages keep Next.js's own noindex.
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     alternates: {
       canonical: pagePath(lang),
       languages: languageAlternates(pagePath),
@@ -77,8 +77,8 @@ export function pageMetadata(lang: Lang): Metadata {
       description: t.metaDescription,
       url: pagePath(lang),
       siteName: "Zunova",
-      locale: OG_LOCALE[lang],
-      alternateLocale: LANGS.filter((item) => item.id !== lang).map((item) => OG_LOCALE[item.id]),
+      locale: langInfo(lang).ogLocale,
+      alternateLocale: LANGS.filter((item) => item.id !== lang).map((item) => item.ogLocale),
       type: "website",
       images: [{ ...OG_IMAGE, type: "image/png", alt: OG_ALT }],
     },
@@ -134,7 +134,7 @@ export function pageJsonLd(lang: Lang) {
         "@id": siteId,
         url: SITE_URL,
         name: "Zunova",
-        inLanguage: LANGS.map((item) => HREFLANG[item.id]),
+        inLanguage: LANGS.map((item) => item.tag),
         publisher: { "@id": orgId },
       },
       {
@@ -143,7 +143,7 @@ export function pageJsonLd(lang: Lang) {
         url,
         name: t.metaTitle,
         description: t.metaDescription,
-        inLanguage: HREFLANG[lang],
+        inLanguage: langInfo(lang).tag,
         isPartOf: { "@id": siteId },
         about: { "@id": orgId },
         primaryImageOfPage: {
@@ -157,7 +157,7 @@ export function pageJsonLd(lang: Lang) {
         "@type": "FAQPage",
         "@id": `${pageId.replace("#webpage", "")}#faq`,
         url,
-        inLanguage: HREFLANG[lang],
+        inLanguage: langInfo(lang).tag,
         isPartOf: { "@id": pageId },
         mainEntity: faq,
       },

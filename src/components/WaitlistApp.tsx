@@ -21,7 +21,9 @@ import { ProblemsBento } from "@/components/ProblemsBento";
 import { WhoCards } from "@/components/WhoCards";
 import { SolutionsShowcase } from "@/components/SolutionsShowcase";
 import { FooterStrand, HeroStrand, ProblemsStrand } from "@/components/Strand";
-import { FAQ_KEYS, LANGS, TEXT, type Copy, type Lang } from "@/lib/copy";
+import type { Copy } from "@/lib/copy";
+import { FAQ_KEYS } from "@/lib/faq";
+import { LANGS, type Lang } from "@/lib/langs";
 import { isEmail, normalizePhone } from "@/lib/phone";
 
 type Errors = {
@@ -59,11 +61,15 @@ function subscribeNothing() {
   return () => undefined;
 }
 
-// Each language has its own server-rendered page (/, /hi, /gu), so the
-// language comes from the page, not from the browser.
-export function WaitlistApp({ lang }: { lang: Lang }) {
+function useCarrySearch() {
+  return useSyncExternalStore(subscribeNothing, readSearch, () => "");
+}
+
+// Each language has its own server-rendered page (/ for English, /hi, /ta and so on).
+// The page passes in its language and only that language's copy, so the browser never
+// downloads the other translations.
+export function WaitlistApp({ lang, t }: { lang: Lang; t: Copy }) {
   const [joined, setJoined] = useState(false);
-  const t = TEXT[lang];
 
   return (
     <div className="flex min-h-full flex-col bg-mist text-deep">
@@ -84,14 +90,14 @@ export function WaitlistApp({ lang }: { lang: Lang }) {
         <Faq t={t} />
         <Privacy t={t} />
       </main>
-      <Footer t={t} />
+      <Footer t={t} lang={lang} />
       {joined ? null : <MobileBar t={t} />}
     </div>
   );
 }
 
 function Header({ t, lang }: { t: Copy; lang: Lang }) {
-  const search = useSyncExternalStore(subscribeNothing, readSearch, () => "");
+  const search = useCarrySearch();
 
   return (
     <header className="sticky top-0 z-40 bg-deep pt-[env(safe-area-inset-top)] text-white">
@@ -105,14 +111,15 @@ function Header({ t, lang }: { t: Copy; lang: Lang }) {
             role="group"
             aria-label={t.lang}
           >
-            {LANGS.map((item) => {
+            {/* Languages with a short label sit here; the full list is in the footer. */}
+            {LANGS.filter((item) => item.label).map((item) => {
               const current = lang === item.id;
               return (
                 <a
                   key={item.id}
                   href={`${item.path}${search}`}
                   lang={item.id}
-                  hrefLang={item.id}
+                  hrefLang={item.tag}
                   aria-label={item.name}
                   aria-current={current ? "page" : undefined}
                   className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 text-sm font-medium ${
@@ -700,7 +707,8 @@ function Privacy({ t }: { t: Copy }) {
   );
 }
 
-function Footer({ t }: { t: Copy }) {
+function Footer({ t, lang }: { t: Copy; lang: Lang }) {
+  const search = useCarrySearch();
   const linkClass =
     "inline-flex min-h-11 items-center text-white underline decoration-lilac/80 underline-offset-4 hover:text-lilac";
 
@@ -730,6 +738,31 @@ function Footer({ t }: { t: Copy }) {
             {t.go}
           </a>
         </div>
+        <nav aria-labelledby="footer-languages" className="mt-6">
+          <p id="footer-languages" className="text-sm font-semibold text-lilac">
+            {t.lang}
+          </p>
+          <ul className="flex flex-wrap gap-x-6">
+            {LANGS.map((item) => {
+              const current = lang === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`${item.path}${search}`}
+                    lang={item.id}
+                    hrefLang={item.tag}
+                    aria-current={current ? "page" : undefined}
+                    className={
+                      current ? "inline-flex min-h-11 items-center font-semibold text-lilac" : linkClass
+                    }
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
         <p className="mt-6 max-w-[75ch] border-t border-white/15 pt-5 text-sm leading-relaxed text-lilac">
           {t.leg}
         </p>

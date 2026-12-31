@@ -1,4 +1,5 @@
 import { isEmail, normalizePhone } from "@/lib/phone";
+import { isLang } from "@/lib/langs";
 
 type Payload = {
   name?: string;
@@ -121,7 +122,7 @@ export async function POST(request: Request) {
     needs: researchConsent ? needs : [],
     consent: "yes",
     researchConsent: researchConsent ? "yes" : "no",
-    lang: payload.lang === "hi" || payload.lang === "gu" ? payload.lang : "en",
+    lang: isLang(payload.lang) ? payload.lang : "en",
     source: "zunova-waitlist",
   };
 

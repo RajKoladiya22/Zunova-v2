@@ -8,7 +8,7 @@
 - Company: Girama Lifescience Pvt. Ltd., India
 - Status: pre-launch. No launch date has been announced. Zunova is not on sale, online or in shops.
 - Launch list: free to join on the website. Joining does not commit anyone to buy.
-- Languages: the website is available in English, Hindi and Gujarati.
+- Languages: the website is available in English, Hindi, Gujarati, Marathi, Punjabi, Malayalam, Tamil and Telugu.
 - Contact: info@zunovacare.com
 - Instagram: https://www.instagram.com/zunova.health/
 
@@ -16,7 +16,7 @@
 
 Recipes are still being tested, so details may change before launch. All four products are planned as vegetarian.
 
-- Clear protein drink: whey protein that mixes light and clear into water or milk. Contains milk.
+- Clear protein drink: whey protein that mixes light and clear, closer to nimbu pani (lemon water) than to a milkshake. Contains milk.
 - Plant protein drink: soy and pea protein, for people who do not take whey. Contains soy.
 - Hydration drink: a small electrolyte stick to mix into a 500 ml bottle of water.
 - Ginger lozenge: a chewable lozenge with dried ginger and ginger extract, in saunf-nimbu (fennel and lemon) flavour.
@@ -29,7 +29,14 @@ Recipes are still being tested, so details may change before launch. All four pr
 
 ## Pages
 
-- [Zunova home page in English](https://zunovacare.com): what Zunova is making, launch list sign-up and answers to common questions
-- [Zunova home page in Hindi](https://zunovacare.com/hi)
-- [Zunova home page in Gujarati](https://zunovacare.com/gu)
+The home page is published in eight languages with the same content: what Zunova is making, the launch list sign-up and answers to common questions.
+
+- [English](https://zunovacare.com)
+- [Hindi (हिन्दी)](https://zunovacare.com/hi)
+- [Gujarati (ગુજરાતી)](https://zunovacare.com/gu)
+- [Marathi (मराठी)](https://zunovacare.com/mr)
+- [Punjabi (ਪੰਜਾਬੀ)](https://zunovacare.com/pa)
+- [Malayalam (മലയാളം)](https://zunovacare.com/ml)
+- [Tamil (தமிழ்)](https://zunovacare.com/ta)
+- [Telugu (తెలుగు)](https://zunovacare.com/te)
 - [Sitemap](https://zunovacare.com/sitemap.xml)

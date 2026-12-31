@@ -9,14 +9,13 @@
   --color-lilac: #cbbcd2;
   --color-mist: #f1edf1;
   --color-ink: #231f20;
-  /* Each page loads only its own Indic font. The fallbacks keep the list valid when a
-     font variable is not set (an unset var() would void the whole font-family). */
-  --font-display: var(--font-red-hat-display),
-    var(--font-anek-deva, "Noto Sans Devanagari"), var(--font-anek-guj, "Noto Sans Gujarati"),
+  /* --font-indic is the page's own Indian-script font, set by its layout (none on the
+     English page). The fallback keeps the list valid when it is not set: an unset var()
+     would void the whole font-family. */
+  --font-display: var(--font-red-hat-display), var(--font-indic, ui-sans-serif),
     ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-red-hat-text),
-    var(--font-anek-deva, "Noto Sans Devanagari"), var(--font-anek-guj, "Noto Sans Gujarati"),
-    ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-red-hat-text), var(--font-indic, ui-sans-serif), ui-sans-serif,
+    system-ui, sans-serif;
 }
 
 :root {

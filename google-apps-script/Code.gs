@@ -73,7 +73,16 @@ var NEED_LABELS = {
   needOffice: "Office and canteen meals",
   needStrength: "Feeling weaker on smaller meals",
 };
-var LANG_LABELS = { en: "English", hi: "Hindi", gu: "Gujarati" };
+var LANG_LABELS = {
+  en: "English",
+  hi: "Hindi",
+  gu: "Gujarati",
+  mr: "Marathi",
+  pa: "Punjabi",
+  ml: "Malayalam",
+  ta: "Tamil",
+  te: "Telugu",
+};
 
 function doGet() {
   return json_({ ok: true, service: "zunova-waitlist" });
@@ -129,7 +138,9 @@ function validate_(data) {
   var city = String(data.city || "").trim().slice(0, 60);
   var consent = isYes_(data.consent);
   var researchConsent = isYes_(data.researchConsent);
-  var lang = data.lang === "hi" || data.lang === "gu" ? data.lang : "en";
+  var lang = Object.prototype.hasOwnProperty.call(LANG_LABELS, String(data.lang))
+    ? String(data.lang)
+    : "en";
 
   if (name.length < 2 || name.length > 80) return { error: "name" };
   if (!isPhone_(phone)) return { error: "phone" };
