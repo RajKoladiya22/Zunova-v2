@@ -34,10 +34,59 @@ const anekGuj = Anek_Gujarati({
   display: "swap",
 });
 
+const title = "Zunova | Light protein and hydration for smaller meals";
+const description =
+  "Light protein drinks, an electrolyte stick and a ginger lozenge, being made for Indian homes where meals are smaller. Join the free launch list.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Zunova",
+      legalName: "Girama Lifescience Pvt. Ltd.",
+      url: "https://zunovacare.com",
+      logo: "https://zunovacare.com/brand/wordmark.png",
+      email: "info@zunovacare.com",
+      sameAs: ["https://www.instagram.com/zunova.health/"],
+    },
+    {
+      "@type": "WebSite",
+      name: "Zunova",
+      url: "https://zunovacare.com",
+    },
+  ],
+};
+
 export const metadata: Metadata = {
-  title: "Zunova waitlist",
-  description:
-    "Protein drinks, a hydration stick and a ginger lozenge for Indian homes where meals have become smaller, including people on GLP-1 medicines. Join the waitlist.",
+  metadataBase: new URL("https://zunovacare.com"),
+  title,
+  description,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: "Zunova",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Good nutrition, even on small meals",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og.png"],
+  },
   applicationName: "Zunova",
   appleWebApp: {
     capable: true,
@@ -67,6 +116,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${redHatDisplay.variable} ${redHatText.variable} ${anekDeva.variable} ${anekGuj.variable} h-full antialiased`}
     >
       <body className="min-h-full font-sans">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         {children}
         <RegisterPwa />
       </body>
