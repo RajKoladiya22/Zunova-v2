@@ -54,10 +54,24 @@ export function SolutionsStrand() {
   );
 }
 
+export function FooterStrand() {
+  return (
+    <svg
+      className="pointer-events-none absolute -left-[46%] top-[78%] w-[220%] max-w-none sm:-left-[30%] sm:top-[74%] sm:w-[168%] lg:-left-[24%] lg:top-[76%] lg:w-[140%]"
+      viewBox="-205.95 423.03 987.77 298.42"
+      fill="#005551"
+      fillRule="evenodd"
+      aria-hidden="true"
+    >
+      <path d={STRAND_PATH} />
+    </svg>
+  );
+}
+
 export function HeroStrand() {
   return (
     <svg
-      className="pointer-events-none absolute -left-[36%] top-[30%] w-[240%] max-w-none sm:-left-[22%] sm:top-auto sm:bottom-[-6%] sm:w-[150%] lg:-left-[18%] lg:bottom-[-2%] lg:w-[128%]"
+      className="pointer-events-none absolute -left-[36%] top-[30%] w-[240%] max-w-none sm:-left-[22%] sm:top-auto sm:bottom-[-6%] sm:w-[150%] lg:-left-[18%] lg:bottom-[0%] lg:w-[128%]"
       viewBox="-205.95 423.03 987.77 298.42"
       fill="#005551"
       fillRule="evenodd"

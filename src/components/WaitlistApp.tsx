@@ -7,10 +7,10 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { Brandmark, Logo } from "@/components/Logo";
+import { Brandmark, Logo, PrimaryLogo } from "@/components/Logo";
 import { ProblemVisual } from "@/components/ProblemVisuals";
 import { SolutionsShowcase } from "@/components/SolutionsShowcase";
-import { HeroStrand, ProblemsStrand } from "@/components/Strand";
+import { FooterStrand, HeroStrand, ProblemsStrand } from "@/components/Strand";
 import { LANGS, TEXT, type Copy, type Lang } from "@/lib/copy";
 import { isEmail, normalizePhone } from "@/lib/phone";
 
@@ -244,6 +244,7 @@ function WaitlistForm({ t }: { t: Copy }) {
         ref={doneRef}
         tabIndex={-1}
         className="rounded-[28px] bg-white p-6 text-deep outline-none"
+        
       >
         <Brandmark className="mb-4 w-[140px]" />
         <h2 className="heading text-[26px]">
@@ -513,22 +514,22 @@ function Why({ t }: { t: Copy }) {
       <div className="relative mx-auto w-full max-w-[1240px] px-5 py-14 sm:px-8 lg:py-20">
         <h2 className="heading max-w-[16em] text-[clamp(1.9rem,3.6vw,2.75rem)] text-deep">{t.whyH}</h2>
         <p className="mt-4 max-w-[42em] text-deep">{t.whyIntro}</p>
-        <ol className="mt-10 grid gap-5 sm:grid-cols-2">
+        <ul className="mt-10 grid gap-4 md:grid-cols-2 md:gap-5">
           {items.map(([title, body], index) => (
-            <li key={title} className="rounded-[28px] bg-white p-6">
-              <div className="flex items-center gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-plum text-sm font-semibold text-white">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-lilac">
-                  <ProblemVisual index={index} />
-                </span>
+            <li
+              key={title}
+              className="grid grid-cols-[4.25rem_minmax(0,1fr)] items-start gap-4 rounded-[28px] bg-white p-5 sm:grid-cols-[4.75rem_minmax(0,1fr)] sm:gap-5 sm:p-6"
+            >
+              <span className="flex h-[4.25rem] w-[4.25rem] items-center justify-center rounded-[22px] bg-lilac sm:h-[4.75rem] sm:w-[4.75rem]">
+                <ProblemVisual index={index} />
+              </span>
+              <div className="min-w-0 pt-0.5">
+                <h3 className="heading text-[22px] text-deep">{title}</h3>
+                <p className="mt-2 text-deep">{body}</p>
               </div>
-              <h3 className="heading mt-5 text-[22px] text-deep">{title}</h3>
-              <p className="mt-2 text-deep">{body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );
@@ -728,25 +729,38 @@ function Privacy({ t }: { t: Copy }) {
 }
 
 function Footer({ t }: { t: Copy }) {
+  const linkClass =
+    "inline-flex min-h-11 items-center text-white underline decoration-lilac/80 underline-offset-4 hover:text-lilac";
+
   return (
-    <footer className="relative overflow-hidden bg-deep pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-12 text-white strand-bg md:pb-10">
+    <footer className="relative overflow-hidden bg-deep pb-[calc(10rem+env(safe-area-inset-bottom))] pt-12 text-white md:pb-32">
+      <FooterStrand />
       <div className="relative mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <Logo tone="dark" className="w-[150px]" />
-        <div className="mt-7 flex flex-wrap gap-x-8 gap-y-2 text-base">
-          <a className="inline-flex min-h-11 items-center" href="mailto:info@zunovacare.com">
+        <a href="#top" className="inline-flex min-h-11 items-center" aria-label="Zunova">
+          <PrimaryLogo className="w-[240px] sm:w-[300px]" />
+        </a>
+        <div className="mt-6 flex flex-col items-start sm:flex-row sm:flex-wrap sm:gap-x-8">
+          <a className={linkClass} href="mailto:info@zunovacare.com">
             info@zunovacare.com
           </a>
           <a
-            className="inline-flex min-h-11 items-center"
+            className={linkClass}
             href="https://www.instagram.com/zunova.health/"
+            target="_blank"
+            rel="noreferrer"
           >
             Instagram @zunova.health
           </a>
-          <a className="inline-flex min-h-11 items-center" href="#join">
+          <a className={linkClass} href="#privacy">
+            {t.ph}
+          </a>
+          <a className={linkClass} href="#join">
             {t.go}
           </a>
         </div>
-        <p className="mt-4 max-w-[75ch] text-sm text-lilac">{t.leg}</p>
+        <p className="mt-6 max-w-[75ch] border-t border-white/15 pt-5 text-sm leading-relaxed text-lilac">
+          {t.leg}
+        </p>
       </div>
     </footer>
   );

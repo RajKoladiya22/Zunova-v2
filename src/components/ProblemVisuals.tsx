@@ -8,7 +8,7 @@ const stroke = {
 
 export function ProblemVisual({ index }: { index: number }) {
   return (
-    <svg viewBox="0 0 64 64" className="h-10 w-10" aria-hidden="true">
+    <svg viewBox="0 0 64 64" className="h-11 w-11" aria-hidden="true">
       {index === 0 ? <PlateIcon /> : null}
       {index === 1 ? <BreakfastIcon /> : null}
       {index === 2 ? <NauseaIcon /> : null}
