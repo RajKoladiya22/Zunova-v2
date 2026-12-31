@@ -32,7 +32,7 @@ Until `GOOGLE_SCRIPT_URL` is set, the form stays in preview mode and does not sa
 8. Put that URL in `.env.local`:
 
 ```bash
-GOOGLE_SCRIPT_URL=https://script.google.com/macros/s/AKfycbxCK3lnGqxndYoFr9NI2CECcMYzrlu5w3HuI1bDmG4A93_QtJRT8WeAQ-EsKO8bfJaiHg/exec
+GOOGLE_SCRIPT_URL=https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec
 ```
 
 9. Restart `npm run dev`, submit a test row, and check the Sheet and inbox.

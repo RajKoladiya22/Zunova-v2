@@ -15,8 +15,49 @@ type Payload = {
   website?: string;
 };
 
+const IP_WINDOW_MS = 10 * 60 * 1000;
+const IP_MAX = 30;
+const PHONE_WINDOW_MS = 60 * 60 * 1000;
+const PHONE_MAX = 3;
+const UPSTREAM_TIMEOUT_MS = 20_000;
+
+const ipHits = new Map<string, number[]>();
+const phoneHits = new Map<string, number[]>();
+
 function json(body: unknown, status = 200) {
   return Response.json(body, { status });
+}
+
+function pruneHits(store: Map<string, number[]>, windowMs: number, now: number) {
+  for (const [key, times] of store) {
+    const kept = times.filter((time) => now - time < windowMs);
+    if (kept.length) store.set(key, kept);
+    else store.delete(key);
+  }
+}
+
+function takeHit(
+  store: Map<string, number[]>,
+  key: string,
+  windowMs: number,
+  max: number,
+  now: number,
+) {
+  pruneHits(store, windowMs, now);
+  const times = store.get(key) || [];
+  if (times.length >= max) return false;
+  times.push(now);
+  store.set(key, times);
+  return true;
+}
+
+function clientIp(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
 export async function POST(request: Request) {
@@ -25,6 +66,11 @@ export async function POST(request: Request) {
     payload = (await request.json()) as Payload;
   } catch {
     return json({ ok: false, error: "invalid" }, 400);
+  }
+
+  const now = Date.now();
+  if (!takeHit(ipHits, clientIp(request), IP_WINDOW_MS, IP_MAX, now)) {
+    return json({ ok: false, error: "rate" }, 429);
   }
 
   if (payload.website) {
@@ -48,6 +94,11 @@ export async function POST(request: Request) {
   if (!consent) return json({ ok: false, error: "consent" }, 400);
   if (hasResearch && !researchConsent) {
     return json({ ok: false, error: "research" }, 400);
+  }
+
+  const phoneKey = phone.replace(/\D/g, "");
+  if (!takeHit(phoneHits, phoneKey, PHONE_WINDOW_MS, PHONE_MAX, now)) {
+    return json({ ok: false, error: "rate" }, 429);
   }
 
   const configured = (process.env.GOOGLE_SCRIPT_URL || process.env.WAITLIST_ENDPOINT || "").trim();
@@ -80,6 +131,7 @@ export async function POST(request: Request) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(record),
       redirect: "follow",
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     });
     const text = await response.text();
     let parsed: { ok?: boolean } = {};
