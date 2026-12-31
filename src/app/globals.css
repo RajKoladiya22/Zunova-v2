@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-deep: #00423f;
+  --color-teal: #005551;
+  --color-tide: #05615d;
+  --color-plum: #3c0025;
+  --color-orchid: #a14c77;
+  --color-lilac: #cbbcd2;
+  --color-mist: #f1edf1;
+  --color-ink: #231f20;
+  --font-display: var(--font-red-hat-display), var(--font-anek-deva), var(--font-anek-guj),
+    ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-red-hat-text), var(--font-anek-deva), var(--font-anek-guj),
+    ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --background: #f1edf1;
+  --foreground: #00423f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 1.4vw, 22px);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+:focus-visible {
+  outline: 3px solid #a14c77;
+  outline-offset: 3px;
+}
+
+.strand-bg {
+  background-color: #00423f;
+  background-image: url("/brand/pattern-strand.png");
+  background-size: 520px auto;
+  background-position: right -40px bottom -20px;
+  background-repeat: repeat;
+}
+
+.fold-bg {
+  background-color: #3c0025;
+  background-image: url("/brand/pattern-fold.png");
+  background-size: 480px auto;
+}
+
+.nuclei-bg {
+  background-color: #f1edf1;
+  background-image: linear-gradient(rgba(241, 237, 241, 0.82), rgba(241, 237, 241, 0.82)),
+    url("/brand/pattern-nuclei.png");
+  background-size: auto, 560px auto;
+}
+
+.problems-bg {
+  background-color: #cbbcd2;
+}
+
+.range-section {
+  transition: background-color 0.55s ease, color 0.45s ease;
+}
+
+.sol-preview {
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sol-feature {
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+}
+
+.sol-feature.is-active {
+  opacity: 1;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::marker {
+  content: "";
+}
+
+.faq-icon {
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+  background-color: #3c0025;
+  color: #ffffff;
+}
+
+.faq-item[open] .faq-answer {
+  animation: faq-open 0.28s ease;
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .sol-feature {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-feature {
+    opacity: 1;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
