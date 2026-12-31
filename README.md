@@ -13,15 +13,18 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Until `WAITLIST_ENDPOINT` is set, the form stays in preview mode and does not save.
+Until `GOOGLE_SCRIPT_URL` is set, the form stays in preview mode and does not save.
 
 ## Connect Google Sheets and Gmail
 
-1. Create a Google Sheet named `Zunova waitlist`.
+1. Open the Google Sheet `1Dc2H9uYYSWZb5LFiwYLCezW7DXtuXJ7aO3dlh8qrljE`.
 2. In the Sheet, open **Extensions → Apps Script**.
 3. Replace the default code with `google-apps-script/Code.gs`.
 4. Open **Project Settings** and paste `google-apps-script/appsscript.json` into the manifest if you want the listed scopes.
-5. In **Project Settings → Script properties**, add `NOTIFY_EMAIL` with the Gmail address that should get each signup.
+5. In **Project Settings → Script properties**, you can set:
+   - `NOTIFY_EMAIL` = `info@zunovacare.com, koladiyaraj22@gmail.com`
+   - `SPREADSHEET_ID` = `1Dc2H9uYYSWZb5LFiwYLCezW7DXtuXJ7aO3dlh8qrljE`
+   The script already uses these values if the properties are empty.
 6. Click **Deploy → New deployment → Web app**.
    - Execute as: **Me**
    - Who has access: **Anyone**
@@ -29,7 +32,7 @@ Until `WAITLIST_ENDPOINT` is set, the form stays in preview mode and does not sa
 8. Put that URL in `.env.local`:
 
 ```bash
-WAITLIST_ENDPOINT=https://script.google.com/macros/s/XXXX/exec
+GOOGLE_SCRIPT_URL=https://script.google.com/macros/s/AKfycbxCK3lnGqxndYoFr9NI2CECcMYzrlu5w3HuI1bDmG4A93_QtJRT8WeAQ-EsKO8bfJaiHg/exec
 ```
 
 9. Restart `npm run dev`, submit a test row, and check the Sheet and inbox.

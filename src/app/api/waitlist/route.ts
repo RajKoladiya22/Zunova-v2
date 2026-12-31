@@ -50,9 +50,13 @@ export async function POST(request: Request) {
     return json({ ok: false, error: "research" }, 400);
   }
 
-  const endpoint = process.env.WAITLIST_ENDPOINT?.trim();
-  if (!endpoint) {
+  const configured = (process.env.GOOGLE_SCRIPT_URL || process.env.WAITLIST_ENDPOINT || "").trim();
+  if (!configured) {
     return json({ ok: true, preview: true });
+  }
+  const endpoint = scriptUrl_(configured);
+  if (!endpoint) {
+    return json({ ok: false, error: "config" }, 500);
   }
 
   const record = {
@@ -63,7 +67,7 @@ export async function POST(request: Request) {
     role: researchConsent ? payload.role || "" : "",
     stage: researchConsent ? payload.stage || "" : "",
     diet: researchConsent ? payload.diet || "" : "",
-    needs: researchConsent ? needs.join(", ") : "",
+    needs: researchConsent ? needs : [],
     consent: "yes",
     researchConsent: researchConsent ? "yes" : "no",
     lang: payload.lang === "hi" || payload.lang === "gu" ? payload.lang : "en",
@@ -84,11 +88,22 @@ export async function POST(request: Request) {
     } catch {
       parsed = {};
     }
-    if (!response.ok || parsed.ok === false) {
+    if (!response.ok || parsed.ok !== true) {
       return json({ ok: false, error: "upstream" }, 502);
     }
     return json({ ok: true });
   } catch {
     return json({ ok: false, error: "upstream" }, 502);
   }
+}
+
+function scriptUrl_(endpoint: string) {
+  const value = endpoint.replace(/^['"]|['"]$/g, "").trim();
+  if (/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(value)) {
+    return value;
+  }
+  if (/^[A-Za-z0-9_-]+$/.test(value)) {
+    return `https://script.google.com/macros/s/${value}/exec`;
+  }
+  return "";
 }
