@@ -8,7 +8,10 @@ import {
   useSyncExternalStore,
 } from "react";
 import { Brandmark, Logo, PrimaryLogo } from "@/components/Logo";
-import { ProblemVisual } from "@/components/ProblemVisuals";
+import { DaySteps } from "@/components/DaySteps";
+import { ValuesCards } from "@/components/ValuesCards";
+import { ProblemsBento } from "@/components/ProblemsBento";
+import { WhoCards } from "@/components/WhoCards";
 import { SolutionsShowcase } from "@/components/SolutionsShowcase";
 import { FooterStrand, HeroStrand, ProblemsStrand } from "@/components/Strand";
 import { LANGS, TEXT, type Copy, type Lang } from "@/lib/copy";
@@ -496,16 +499,6 @@ function Select({
 }
 
 function Why({ t }: { t: Copy }) {
-  const items = [
-    [t.why1, t.why1p],
-    [t.why2, t.why2p],
-    [t.why3, t.why3p],
-    [t.why4, t.why4p],
-    [t.why5, t.why5p],
-    [t.why6, t.why6p],
-    [t.why7, t.why7p],
-    [t.why8, t.why8p],
-  ];
   return (
     <section id="problems" className="problems-bg relative scroll-mt-24 rounded-4xl">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -514,22 +507,7 @@ function Why({ t }: { t: Copy }) {
       <div className="relative mx-auto w-full max-w-[1240px] px-5 py-14 sm:px-8 lg:py-20">
         <h2 className="heading max-w-[16em] text-[clamp(1.9rem,3.6vw,2.75rem)] text-deep">{t.whyH}</h2>
         <p className="mt-4 max-w-[42em] text-deep">{t.whyIntro}</p>
-        <ul className="mt-10 grid gap-4 md:grid-cols-2 md:gap-5">
-          {items.map(([title, body], index) => (
-            <li
-              key={title}
-              className="grid grid-cols-[4.25rem_minmax(0,1fr)] items-start gap-4 rounded-[28px] bg-white p-5 sm:grid-cols-[4.75rem_minmax(0,1fr)] sm:gap-5 sm:p-6"
-            >
-              <span className="flex h-[4.25rem] w-[4.25rem] items-center justify-center rounded-[22px] bg-lilac sm:h-[4.75rem] sm:w-[4.75rem]">
-                <ProblemVisual index={index} />
-              </span>
-              <div className="min-w-0 pt-0.5">
-                <h3 className="heading text-[22px] text-deep">{title}</h3>
-                <p className="mt-2 text-deep">{body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <ProblemsBento t={t} />
       </div>
     </section>
   );
@@ -540,101 +518,44 @@ function Solutions({ t }: { t: Copy }) {
 }
 
 function Day({ t }: { t: Copy }) {
-  const items = [
-    [t.day1, t.day1p],
-    [t.day2, t.day2p],
-    [t.day3, t.day3p],
-  ];
   return (
     <section className="bg-mist">
-      <div className="mx-auto w-full max-w-[1240px] px-5 py-14 sm:px-8 lg:py-20">
-        <h2 className="heading max-w-[16em] text-[clamp(1.9rem,3.6vw,2.75rem)]">{t.dayH}</h2>
-        <p className="mt-4 max-w-[42em]">{t.dayIntro}</p>
-        <ol className="relative mt-12 grid gap-0 lg:grid-cols-3 lg:gap-10">
-          <span
-            className="pointer-events-none absolute top-5 right-[calc((100%-5rem)/3-1.25rem)] left-5 hidden h-px bg-lilac lg:block"
-            aria-hidden="true"
-          />
-          {items.map(([title, body], index) => (
-            <li
-              key={title}
-              className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 pb-8 last:pb-0 lg:block lg:pb-0"
-            >
-              {index < items.length - 1 ? (
-                <span
-                  className="absolute top-10 bottom-0 left-5 w-px bg-lilac lg:hidden"
-                  aria-hidden="true"
-                />
-              ) : null}
-              <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-plum text-sm font-semibold text-white">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div className="lg:mt-6">
-                <h3 className="heading text-[22px]">{title}</h3>
-                <p className="mt-2">{body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+      <div className="mx-auto grid w-full max-w-[1240px] gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:items-start lg:gap-16 lg:py-20">
+        <div className="lg:sticky lg:top-28">
+          <p className="day-pill">{t.dayK}</p>
+          <h2 className="heading mt-4 max-w-[14em] text-[clamp(1.9rem,3.6vw,2.75rem)]">{t.dayH}</h2>
+          <p className="mt-4 max-w-[34em]">{t.dayIntro}</p>
+        </div>
+        <DaySteps t={t} />
       </div>
     </section>
   );
 }
 
 function Who({ t }: { t: Copy }) {
-  const items = [
-    [t.who1, t.who1p],
-    [t.who2, t.who2p],
-    [t.who3, t.who3p],
-    [t.who4, t.who4p],
-  ];
   return (
     <section className="bg-white">
       <div className="mx-auto w-full max-w-[1240px] px-5 py-14 sm:px-8 lg:py-20">
-        <h2 className="heading text-[clamp(1.9rem,3.6vw,2.75rem)]">{t.whoH}</h2>
-        <p className="mt-4 max-w-[42em]">{t.whoIntro}</p>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {items.map(([title, body], index) => (
-            <article key={title} className="rounded-[28px] bg-mist px-6 py-6 sm:px-7 sm:py-7">
-              <p className="text-sm font-semibold tracking-wide text-orchid">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3 className="heading mt-3 text-[22px]">{title}</h3>
-              <p className="mt-2">{body}</p>
-            </article>
-          ))}
+        <div className="mx-auto max-w-[38rem] text-center">
+          <p className="who-pill">{t.whoK}</p>
+          <h2 className="heading mt-4 text-[clamp(1.9rem,3.6vw,2.75rem)]">{t.whoH}</h2>
+          <p className="mt-4">{t.whoIntro}</p>
         </div>
+        <WhoCards t={t} />
       </div>
     </section>
   );
 }
 
 function Values({ t }: { t: Copy }) {
-  const items = [
-    [t.v1, t.v1p],
-    [t.v2, t.v2p],
-    [t.v3, t.v3p],
-    [t.v4, t.v4p],
-  ];
   return (
-    <section className="bg-teal text-white ">
+    <section className="bg-teal text-white">
       <div className="mx-auto w-full max-w-[1240px] px-5 py-14 sm:px-8 lg:py-20">
-        <h2 className="heading max-w-[14em] text-[clamp(1.9rem,3.6vw,2.75rem)]">
+        <p className="values-pill">{t.vk}</p>
+        <h2 className="heading mt-4 max-w-[14em] text-[clamp(1.9rem,3.6vw,2.75rem)]">
           {t.vh}
         </h2>
-        <ul className="mt-10 divide-y divide-white/15 border-y border-white/15">
-          {items.map(([title, body], index) => (
-            <li key={title} className="grid gap-3 py-6 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:items-start sm:gap-8 sm:py-7">
-              <p className="text-sm font-semibold tracking-wide text-lilac">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <div>
-                <h3 className="heading text-[22px]">{title}</h3>
-                <p className="mt-2 max-w-[46em] text-mist">{body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <ValuesCards t={t} />
       </div>
     </section>
   );
@@ -733,7 +654,7 @@ function Footer({ t }: { t: Copy }) {
     "inline-flex min-h-11 items-center text-white underline decoration-lilac/80 underline-offset-4 hover:text-lilac";
 
   return (
-    <footer className="relative overflow-hidden bg-deep pb-[calc(10rem+env(safe-area-inset-bottom))] pt-12 text-white md:pb-32">
+    <footer className="rounded-t-[60px] relative overflow-hidden bg-deep pb-[calc(10rem+env(safe-area-inset-bottom))] pt-12 text-white md:pb-32">
       <FooterStrand />
       <div className="relative mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <a href="#top" className="inline-flex min-h-11 items-center" aria-label="Zunova">

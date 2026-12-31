@@ -73,20 +73,34 @@ export type Copy = {
   whyIntro: string;
   why1: string;
   why1p: string;
+  why1s: string;
+  why1k: string;
   why2: string;
   why2p: string;
+  why2s: string;
+  why2k: string;
   why3: string;
   why3p: string;
+  why3s: string;
+  why3k: string;
   why4: string;
   why4p: string;
+  why4s: string;
+  why4k: string;
   why5: string;
   why5p: string;
+  why5s: string;
+  why5k: string;
   why6: string;
   why6p: string;
   why7: string;
   why7p: string;
+  why7s: string;
+  why7k: string;
   why8: string;
   why8p: string;
+  why8s: string;
+  why8k: string;
   solH: string;
   solIntro: string;
   sol1: string;
@@ -99,21 +113,30 @@ export type Copy = {
   sol4p: string;
   whoH: string;
   whoIntro: string;
+  whoK: string;
   who1: string;
+  who1k: string;
   who1p: string;
   who2: string;
+  who2k: string;
   who2p: string;
   who3: string;
+  who3k: string;
   who3p: string;
   who4: string;
+  who4k: string;
   who4p: string;
   dayH: string;
   dayIntro: string;
+  dayK: string;
   day1: string;
+  day1k: string;
   day1p: string;
   day2: string;
+  day2k: string;
   day2p: string;
   day3: string;
+  day3k: string;
   day3p: string;
   mh: string;
   m1: string;
@@ -131,13 +154,18 @@ export type Copy = {
   cd: string;
   mn: string;
   vh: string;
+  vk: string;
   v1: string;
+  v1k: string;
   v1p: string;
   v2: string;
+  v2k: string;
   v2p: string;
   v3: string;
+  v3k: string;
   v3p: string;
   v4: string;
+  v4k: string;
   v4p: string;
   qh: string;
   q1: string;
@@ -248,20 +276,34 @@ export const TEXT: Record<Lang, Copy> = {
       "When appetite drops, the hard part is often the plate, not the prescription. These are the problems we hear again and again in Indian homes.",
     why1: "Protein is the first thing to fall",
     why1p: "Dal, roti and rice fill a small stomach before protein arrives. A lighter plate still needs protein, but a heavy shake is hard to finish.",
+    why1s: "Dal, roti and rice fill a small stomach first.",
+    why1k: "Plate",
     why2: "Breakfast becomes the hardest meal",
     why2p: "Poha, paratha and chai are easy to leave half-eaten. People skip the meal, then spend the day catching up.",
-    why3: "Nausea changes what feels possible",
-    why3p: "Food can sit longer. Hot, oily or very spicy plates feel worse. Many people live on toast and tea, and protein drops further.",
+    why2s: "Poha, paratha and chai are easy to leave.",
+    why2k: "Morning",
+    why3: "Meals can feel uneasy",
+    why3p: "Food can sit longer. Hot, oily, fried or very spicy plates, creamy gravy and a full thali feel harder. Many people live on toast and tea, and protein drops further. Indian food is not the problem. Mild home cooking is often easier.",
+    why3s: "Hot, oily, fried or very spicy plates feel harder.",
+    why3k: "Meals",
     why4: "Thirst goes quiet",
     why4p: "People eat less and drink less. What feels like hunger is sometimes thirst. Constipation and loose stools often travel with low fluids.",
+    why4s: "What feels like hunger is sometimes thirst.",
+    why4k: "Fluids",
     why5: "The gut feels stuck or unsettled",
     why5p: "Constipation, reflux, vomiting and loose stools are common complaints, especially when a dose starts or goes up. Food volume and fat make this harder.",
+    why5s: "Constipation, reflux and loose stools are common.",
+    why5k: "Gut",
     why6: "Spice, ghee and heavy plates sit longer",
     why6p: "Indian food is not the problem. A slowed stomach struggles with fried food, creamy gravy and a full thali. Mild home cooking is often easier.",
     why7: "Office days make it harder",
     why7p: "Canteen dal-chawal, skipped breakfast and late dinners leave protein low. People need food that fits a desk, a dabba and a small appetite.",
+    why7s: "Canteen meals and late dinners leave protein low.",
+    why7k: "Office",
     why8: "Strength can fade while the scale moves",
     why8p: "When meals get smaller, people notice stairs, bags and tiredness. Everyday protein, water and real meals still matter. This is not a medicine claim.",
+    why8s: "Stairs, bags and tiredness show up as meals shrink.",
+    why8k: "Strength",
     solH: "Zunova is being made for these days",
     solIntro:
       "We are not a clinic and we do not replace your doctor. We are making a small set of foods for the eating problems that show up when meals get smaller.",
@@ -275,22 +317,31 @@ export const TEXT: Record<Lang, Copy> = {
     sol4p: "The range is being planned for dal-roti plates, vegetarian homes, office dabbas and people who cannot finish a Western-style shake.",
     whoH: "Who this waitlist is for",
     whoIntro: "Join if any of these is you. Optional questions help us plan the range. They are not a diagnosis.",
+    whoK: "Who can join",
     who1: "Taking a GLP-1 medicine",
+    who1k: "Smaller appetite",
     who1p: "You are eating less and want everyday food that fits a smaller appetite.",
     who2: "Planning to start",
+    who2k: "Getting ready",
     who2p: "You want to understand the food side before meals change.",
     who3: "Supporting someone at home",
+    who3k: "At home",
     who3p: "You cook, pack or shop for a person whose appetite has dropped.",
     who4: "A doctor or dietitian",
+    who4k: "In clinic",
     who4p: "You want to see what we are making before you talk about food with patients.",
     dayH: "A simpler day, not a longer shelf",
     dayIntro:
       "People on GLP-1 medicines often collect powders, teas and rules. Zunova is being planned as a short daily set that sits next to home food.",
+    dayK: "A short day",
     day1: "Keep the meal. Add what is missing.",
+    day1k: "With the meal",
     day1p: "Dal, roti, paneer, curd and eggs stay. The drinks are meant to fill a protein gap when the plate is small.",
     day2: "Drink through the day.",
+    day2k: "Through the day",
     day2p: "The hydration stick is for water, not for replacing meals or ORS when someone is vomiting.",
     day3: "Call the doctor when it is more than food.",
+    day3k: "When to call",
     day3p: "Severe vomiting, dark urine, fainting, or symptoms that last for weeks need medical care. Zunova is food, not treatment.",
     mh: "What we are making",
     m1: "A clear protein drink",
@@ -308,13 +359,18 @@ export const TEXT: Record<Lang, Copy> = {
     cd: "Concept design. The pack, numbers and flavour may change.",
     mn: "All four are planned as vegetarian. The recipes are still being tested, so details may change before launch.",
     vh: "What you can expect from us",
+    vk: "How we work",
     v1: "Every ingredient on the pack",
+    v1k: "On the pack",
     v1p: "Every ingredient, with the amount of each active one, in words you can read.",
     v2: "No added sugar",
+    v2k: "Sweetness",
     v2p: "If an ingredient brings its own natural sugar, the label will say so.",
     v3: "Tested before it is sold",
+    v3k: "Before sale",
     v3p: "Nothing goes on sale until lab reports are in our hands.",
     v4: "No miracle promises",
+    v4k: "Food, not medicine",
     v4p: "These are foods, not medicines. They do not replace meals, treatment or your doctor's advice.",
     qh: "Questions",
     q1: "When will you launch?",
@@ -424,20 +480,34 @@ export const TEXT: Record<Lang, Copy> = {
       "भूख घटने पर मुश्किल अक्सर पर्चे की नहीं, थाली की होती है। भारतीय घरों में ये बातें बार-बार सुनाई देती हैं।",
     why1: "प्रोटीन सबसे पहले कम होता है",
     why1p: "दाल, रोटी और चावल छोटी भूख में पेट भर देते हैं, प्रोटीन पीछे रह जाता है। भारी शेक पूरा करना मुश्किल होता है।",
+    why1s: "दाल, रोटी और चावल छोटी भूख में पहले पेट भरते हैं।",
+    why1k: "थाली",
     why2: "नाश्ता सबसे मुश्किल हो जाता है",
     why2p: "पोहा, पराठा और चाय आधी छूट जाती है। लोग नाश्ता छोड़ देते हैं, फिर दिन भर कमी पूरी करने की कोशिश करते हैं।",
-    why3: "मतली से खाना मुश्किल होता है",
-    why3p: "खाना देर तक पेट में रह सकता है। गरम, तैलीय या बहुत तीखा खाना भारी लगता है। कई लोग टोस्ट और चाय पर आ जाते हैं।",
+    why2s: "पोहा, पराठा और चाय आधी छूट जाती है।",
+    why2k: "सुबह",
+    why3: "खाना बेचैन लग सकता है",
+    why3p: "खाना देर तक पेट में रह सकता है। गरम, तैलीय, तला या बहुत तीखा खाना, मलाई वाली ग्रेवी और पूरी थाली भारी लगती है। कई लोग टोस्ट और चाय पर आ जाते हैं, और प्रोटीन और घटता है। भारतीय खाना समस्या नहीं है। हल्का घर का खाना अक्सर आसान होता है।",
+    why3s: "गरम, तैलीय, तला या बहुत तीखा खाना भारी लगता है।",
+    why3k: "खाना",
     why4: "प्यास कम लगने लगती है",
     why4p: "कम खाने पर पानी भी कम पिया जाता है। जो भूख लगती है, वह कभी-कभी प्यास होती है। कब्ज़ और पतला पेट अक्सर कम पानी के साथ आते हैं।",
+    why4s: "जो भूख लगती है, वह कभी-कभी प्यास होती है।",
+    why4k: "पानी",
     why5: "पेट अटक जाता है या बिगड़ जाता है",
     why5p: "कब्ज़, जलन, उल्टी और पतला पेट आम शिकायतें हैं, खासकर जब दवा शुरू हो या डोज़ बढ़े। ज़्यादा मात्रा और चिकनाई इसे और मुश्किल बनाती है।",
+    why5s: "कब्ज़, जलन और पतला पेट आम शिकायतें हैं।",
+    why5k: "पेट",
     why6: "मिर्च, घी और भारी थाली देर तक रहती है",
     why6p: "भारतीय खाना समस्या नहीं है। धीमे पेट को तला खाना, मलाई वाली ग्रेवी और पूरी थाली भारी लगती है। हल्का घर का खाना अक्सर आसान होता है।",
     why7: "ऑफ़िस के दिन और मुश्किल होते हैं",
     why7p: "कैंटीन की दाल-चावल, छूटा नाश्ता और देर का खाना प्रोटीन कम कर देते हैं। डेस्क, डब्बा और छोटी भूख के हिसाब का खाना चाहिए।",
+    why7s: "कैंटीन का खाना और देर का भोजन प्रोटीन कम करते हैं।",
+    why7k: "ऑफ़िस",
     why8: "तराज़ू हिले, ताकत कम लगे",
     why8p: "खाना कम होने पर सीढ़ियाँ, थैले और थकान साफ़ दिखते हैं। रोज़ का प्रोटीन, पानी और असली खाना तब भी मायने रखते हैं। यह दवा का दावा नहीं है।",
+    why8s: "खाना कम होने पर सीढ़ियाँ, थैले और थकान दिखते हैं।",
+    why8k: "ताकत",
     solH: "Zunova इन्हीं दिनों के लिए बन रहा है",
     solIntro:
       "हम क्लिनिक नहीं हैं और डॉक्टर की जगह नहीं लेते। हम खाने की उन मुश्किलों के लिए छोटी फ़ूड रेंज बना रहे हैं जो कम खाने पर आती हैं।",
@@ -451,22 +521,31 @@ export const TEXT: Record<Lang, Copy> = {
     sol4p: "रेंज दाल-रोटी, शाकाहारी घर, ऑफ़िस डब्बा और उन लोगों के लिए सोची जा रही है जो पश्चिमी शेक पूरा नहीं कर पाते।",
     whoH: "यह वेटलिस्ट किनके लिए है",
     whoIntro: "अगर इनमें से कोई बात आप पर लागू हो, जुड़िए। वैकल्पिक सवाल रेंज सोचने में मदद करेंगे। ये निदान नहीं हैं।",
+    whoK: "कौन जुड़ सकता है",
     who1: "GLP-1 दवा ले रहे हैं",
+    who1k: "छोटी भूख",
     who1p: "आप कम खा रहे हैं और छोटी भूख के हिसाब का रोज़ का खाना चाहते हैं।",
     who2: "शुरू करने की सोच रहे हैं",
+    who2k: "तैयारी",
     who2p: "खाना बदलने से पहले भोजन वाली बात समझना चाहते हैं।",
     who3: "घर में किसी की मदद कर रहे हैं",
+    who3k: "घर पर",
     who3p: "आप उस व्यक्ति के लिए पकाते, डब्बा बनाते या खरीदते हैं जिसकी भूख घट गई है।",
     who4: "डॉक्टर या डाइटिशियन हैं",
+    who4k: "क्लिनिक में",
     who4p: "मरीज़ से खाने की बात करने से पहले देखना चाहते हैं कि हम क्या बना रहे हैं।",
     dayH: "सरल दिन, लंबी अलमारी नहीं",
     dayIntro:
       "GLP-1 दवा लेने वाले अक्सर पाउडर, चाय और नियम इकट्ठा कर लेते हैं। Zunova घर के खाने के साथ एक छोटी रोज़ की सेट के रूप में सोचा जा रहा है।",
+    dayK: "छोटा दिन",
     day1: "खाना रखें। जो कम है, वह जोड़ें।",
+    day1k: "खाने के साथ",
     day1p: "दाल, रोटी, पनीर, दही और अंडे रहेंगे। ड्रिंक छोटी थाली में प्रोटीन की कमी भरने के लिए हैं।",
     day2: "दिन भर पानी पिएँ।",
+    day2k: "दिन भर",
     day2p: "हाइड्रेशन स्टिक पानी के लिए है, खाने या उल्टी होने पर ORS की जगह नहीं।",
     day3: "जब बात खाने से बड़ी हो, डॉक्टर को कॉल करें।",
+    day3k: "कब कॉल करें",
     day3p: "तेज़ उल्टी, गहरा पेशाब, चक्कर, या हफ़्तों तक रहने वाली तकलीफ़ में चिकित्सा चाहिए। Zunova खाद्य है, इलाज नहीं।",
     mh: "हम क्या बना रहे हैं",
     m1: "क्लियर प्रोटीन ड्रिंक",
@@ -484,13 +563,18 @@ export const TEXT: Record<Lang, Copy> = {
     cd: "कॉन्सेप्ट डिज़ाइन। पैक, आँकड़े और फ़्लेवर बदल सकते हैं।",
     mn: "चारों को शाकाहारी बनाने की योजना है। रेसिपी की जाँच अभी चल रही है, इसलिए लॉन्च से पहले कुछ बातें बदल सकती हैं।",
     vh: "आप हमसे क्या उम्मीद रख सकते हैं",
+    vk: "हम कैसे काम करेंगे",
     v1: "पैक पर हर सामग्री",
+    v1k: "पैक पर",
     v1p: "हर सामग्री का नाम और हर सक्रिय सामग्री की मात्रा, आसान शब्दों में।",
     v2: "अलग से चीनी नहीं",
+    v2k: "मिठास",
     v2p: "अगर किसी सामग्री में अपनी प्राकृतिक शर्करा है, तो लेबल पर लिखा होगा।",
     v3: "पहले जाँच, फिर बिक्री",
+    v3k: "बिक्री से पहले",
     v3p: "लैब रिपोर्ट हाथ में आने से पहले कुछ भी नहीं बिकेगा।",
     v4: "चमत्कार के वादे नहीं",
+    v4k: "खाद्य, दवा नहीं",
     v4p: "ये खाद्य पदार्थ हैं, दवा नहीं। ये खाने, इलाज या डॉक्टर की सलाह की जगह नहीं लेते।",
     qh: "सवाल",
     q1: "लॉन्च कब होगा?",
@@ -600,20 +684,34 @@ export const TEXT: Record<Lang, Copy> = {
       "ભૂખ ઘટે ત્યારે મુશ્કેલી ઘણી વાર પ્રિસ્ક્રિપ્શનની નહીં, થાળીની હોય છે. ભારતીય ઘરોમાં આ વાતો વારંવાર સંભળાય છે.",
     why1: "પ્રોટીન સૌથી પહેલાં ઘટે છે",
     why1p: "દાળ, રોટલી અને ભાત નાની ભૂખમાં પેટ ભરી દે છે, પ્રોટીન પાછળ રહી જાય છે. ભારે શેક પૂરો કરવો અઘરો પડે છે.",
+    why1s: "દાળ, રોટલી અને ભાત નાની ભૂખમાં પહેલાં પેટ ભરે છે.",
+    why1k: "થાળી",
     why2: "નાસ્તો સૌથી અઘરો બને છે",
     why2p: "પૌંઆ, પરાઠા અને ચા અડધાં રહી જાય છે. લોકો નાસ્તો છોડી દે છે, પછી આખો દિવસ ખોટ પૂરી કરવાનો પ્રયત્ન કરે છે.",
-    why3: "ઉબકાથી જમવું અઘરું બને છે",
-    why3p: "ભોજન પેટમાં વધુ વાર રહી શકે. ગરમ, તેલવાળું કે ખૂબ તીખું ભોજન ભારે લાગે છે. ઘણા લોકો ટોસ્ટ અને ચા પર આવી જાય છે.",
+    why2s: "પૌંઆ, પરાઠા અને ચા અડધાં રહી જાય છે.",
+    why2k: "સવાર",
+    why3: "ભોજન બેચેન લાગી શકે છે",
+    why3p: "ભોજન પેટમાં વધુ વાર રહી શકે. ગરમ, તેલવાળું, તળેલું કે ખૂબ તીખું ભોજન, મલાઈવાળી ગ્રેવી અને આખી થાળી ભારે લાગે છે. ઘણા લોકો ટોસ્ટ અને ચા પર આવી જાય છે, અને પ્રોટીન વધુ ઘટે છે. ભારતીય ભોજન સમસ્યા નથી. હળવું ઘરનું ભોજન ઘણી વાર સહેલું પડે છે.",
+    why3s: "ગરમ, તેલવાળું, તળેલું કે ખૂબ તીખું ભોજન ભારે લાગે છે.",
+    why3k: "ભોજન",
     why4: "તરસ ઓછી લાગવા માંડે છે",
     why4p: "ઓછું જમો ત્યારે પાણી પણ ઓછું પીવાય છે. જે ભૂખ લાગે છે તે ક્યારેક તરસ હોય છે. કબજિયાત અને પાતળું પેટ ઘણી વાર ઓછા પાણી સાથે આવે છે.",
+    why4s: "જે ભૂખ લાગે છે તે ક્યારેક તરસ હોય છે.",
+    why4k: "પાણી",
     why5: "પેટ અટકી જાય કે બગડી જાય",
     why5p: "કબજિયાત, બળતરા, ઉલટી અને પાતળું પેટ સામાન્ય ફરિયાદો છે, ખાસ કરીને જ્યારે દવા શરૂ થાય કે ડોઝ વધે. વધુ જથ્થો અને ચીકાશ આને વધુ અઘરું બનાવે છે.",
+    why5s: "કબજિયાત, બળતરા અને પાતળું પેટ સામાન્ય છે.",
+    why5k: "પેટ",
     why6: "મરચું, ઘી અને ભારે થાળી વધુ વાર રહે છે",
     why6p: "ભારતીય ભોજન સમસ્યા નથી. ધીમા પેટને તળેલું ભોજન, મલાઈવાળી ગ્રેવી અને આખી થાળી ભારે લાગે છે. હળવું ઘરનું ભોજન ઘણી વાર સહેલું પડે છે.",
     why7: "ઑફિસના દિવસો વધુ અઘરા પડે છે",
     why7p: "કેન્ટીનની દાળ-ભાત, છૂટેલો નાસ્તો અને મોડું ભોજન પ્રોટીન ઘટાડે છે. ડેસ્ક, ડબ્બો અને નાની ભૂખ પ્રમાણેનું ભોજન જોઈએ.",
+    why7s: "કેન્ટીનનું ભોજન અને મોડું જમવાનું પ્રોટીન ઘટાડે છે.",
+    why7k: "ઑફિસ",
     why8: "ત્રાજવું હલે, તાકાત ઓછી લાગે",
     why8p: "ભોજન ઓછું થાય ત્યારે સીડી, થેલા અને થાક દેખાય છે. રોજનું પ્રોટીન, પાણી અને સાચું ભોજન ત્યારે પણ મહત્ત્વનાં છે. આ દવાનો દાવો નથી.",
+    why8s: "ભોજન ઓછું થાય ત્યારે સીડી, થેલા અને થાક દેખાય છે.",
+    why8k: "તાકાત",
     solH: "Zunova આ દિવસો માટે બની રહ્યું છે",
     solIntro:
       "અમે ક્લિનિક નથી અને ડૉક્ટરની જગ્યા લેતા નથી. અમે ભોજનની એ મુશ્કેલીઓ માટે નાની ફૂડ રેન્જ બનાવી રહ્યા છીએ જે ઓછું જમતાં આવે છે.",
@@ -627,22 +725,31 @@ export const TEXT: Record<Lang, Copy> = {
     sol4p: "રેન્જ દાળ-રોટલી, શાકાહારી ઘર, ઑફિસ ડબ્બો અને જેઓ પશ્ચિમી શેક પૂરો ન કરી શકે તેમના માટે વિચારાઈ રહી છે.",
     whoH: "આ વેઇટલિસ્ટ કોના માટે છે",
     whoIntro: "જો આમાંથી કોઈ વાત તમારા પર લાગુ પડે, જોડાઓ. વૈકલ્પિક પ્રશ્નો રેન્જ વિચારવામાં મદદ કરશે. આ નિદાન નથી.",
+    whoK: "કોણ જોડાઈ શકે",
     who1: "GLP-1 દવા લો છો",
+    who1k: "નાની ભૂખ",
     who1p: "તમે ઓછું જમો છો અને નાની ભૂખ પ્રમાણેનું રોજનું ભોજન ઇચ્છો છો.",
     who2: "શરૂ કરવાનું વિચારો છો",
+    who2k: "તૈયારી",
     who2p: "ભોજન બદલાય તે પહેલાં ખોરાકની વાત સમજવા માંગો છો.",
     who3: "ઘરમાં કોઈની મદદ કરો છો",
+    who3k: "ઘરે",
     who3p: "તમે એ વ્યક્તિ માટે રાંધો, ડબ્બો બનાવો કે ખરીદી કરો જેની ભૂખ ઘટી છે.",
     who4: "ડૉક્ટર અથવા ડાયેટિશિયન છો",
+    who4k: "ક્લિનિકમાં",
     who4p: "દર્દી સાથે ભોજનની વાત કરતાં પહેલાં જોવા માંગો છો કે અમે શું બનાવી રહ્યા છીએ.",
     dayH: "સરળ દિવસ, લાંબી અભરાઈ નહીં",
     dayIntro:
       "GLP-1 દવા લેનારા ઘણી વાર પાઉડર, ચા અને નિયમો ભેગા કરી લે છે. Zunova ઘરના ભોજન સાથે નાની રોજની સેટ તરીકે વિચારાઈ રહ્યું છે.",
+    dayK: "ટૂંકો દિવસ",
     day1: "ભોજન રાખો. જે ઓછું છે તે ઉમેરો.",
+    day1k: "ભોજન સાથે",
     day1p: "દાળ, રોટલી, પનીર, દહીં અને ઈંડાં રહેશે. ડ્રિંક નાની થાળીમાં પ્રોટીનની ખોટ પૂરવા માટે છે.",
     day2: "આખો દિવસ પાણી પીઓ.",
+    day2k: "આખો દિવસ",
     day2p: "હાઇડ્રેશન સ્ટિક પાણી માટે છે, ભોજન કે ઉલટી થાય ત્યારે ORSની જગ્યાએ નહીં.",
     day3: "વાત ભોજનથી મોટી હોય ત્યારે ડૉક્ટરને કૉલ કરો.",
+    day3k: "ક્યારે કૉલ કરવો",
     day3p: "તીવ્ર ઉલટી, ઘેરો પેશાબ, ચક્કર, કે અઠવાડિયાં સુધી રહેતી તકલીફમાં તબીબી સારવાર જોઈએ. Zunova ખોરાક છે, સારવાર નથી.",
     mh: "અમે શું બનાવી રહ્યા છીએ",
     m1: "ક્લિયર પ્રોટીન ડ્રિંક",
@@ -660,13 +767,18 @@ export const TEXT: Record<Lang, Copy> = {
     cd: "કોન્સેપ્ટ ડિઝાઇન. પેક, આંકડા અને ફ્લેવર બદલાઈ શકે છે.",
     mn: "ચારેય શાકાહારી બનાવવાની યોજના છે. રેસિપીની તપાસ હજી ચાલુ છે, એટલે લોન્ચ પહેલાં કેટલીક વિગતો બદલાઈ શકે છે.",
     vh: "તમે અમારી પાસેથી શું અપેક્ષા રાખી શકો",
+    vk: "અમે કેવી રીતે કામ કરીશું",
     v1: "પેક પર દરેક ઘટક",
+    v1k: "પેક પર",
     v1p: "દરેક ઘટકનું નામ અને દરેક સક્રિય ઘટકની માત્રા, સહેલા શબ્દોમાં.",
     v2: "ઉપરથી ખાંડ નહીં",
+    v2k: "મીઠાશ",
     v2p: "જો કોઈ ઘટકમાં પોતાની કુદરતી શર્કરા હશે, તો લેબલ પર લખેલું હશે.",
     v3: "પહેલાં તપાસ, પછી વેચાણ",
+    v3k: "વેચાણ પહેલાં",
     v3p: "લેબ રિપોર્ટ હાથમાં આવે તે પહેલાં કંઈ વેચાશે નહીં.",
     v4: "ચમત્કારનાં વચન નહીં",
+    v4k: "ખોરાક, દવા નહીં",
     v4p: "આ ખોરાક છે, દવા નથી. તે ભોજન, સારવાર કે ડૉક્ટરની સલાહની જગ્યા લેતાં નથી.",
     qh: "સવાલ",
     q1: "લોન્ચ ક્યારે થશે?",
