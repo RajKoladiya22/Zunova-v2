@@ -709,7 +709,7 @@ function Privacy({ t }: { t: Copy }) {
     [t.p6, t.p6d],
   ];
   return (
-    <section id="privacy" className="nuclei-bg">
+    <section id="privacy" className="bg-mist">
       <div className="mx-auto w-full max-w-[1240px] px-5 py-14 sm:px-8 lg:py-20">
         <h2 className="heading text-[clamp(1.9rem,3.6vw,2.75rem)]">
           {t.ph}
