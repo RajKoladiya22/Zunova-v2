@@ -50,7 +50,15 @@ npm start
 
 ## Languages
 
-English, Hindi, and Gujarati. Use the header switcher, or `?lang=hi` / `?lang=gu`.
+English at `/`, Hindi at `/hi` and Gujarati at `/gu`. Each is a separate server-rendered page with its own root layout in `src/app/(en)`, `(hi)` and `(gu)`, so each has the right `<html lang>`, title, description and fonts. The header switch links between them and keeps UTM tags. Old `?lang=hi` and `?lang=gu` links redirect to `/hi` and `/gu`.
+
+Copy for all three languages is in `src/lib/copy.ts`. Titles, descriptions, hreflang and structured data are built from it in `src/lib/seo.ts`.
+
+## Search and AI files
+
+- `/robots.txt` and `/sitemap.xml` come from `src/app/robots.ts` and `src/app/sitemap.ts`.
+- `/llms.txt` is a plain summary of the brand for AI tools. It is a static file in `public/`, so update it when the products or launch status change.
+- `/.well-known/security.txt` gives a contact for security reports. **Its `Expires` date must be renewed before 30 December 2027.**
 
 ## What the form collects
 

@@ -1,9 +1,9 @@
 export type Lang = "en" | "hi" | "gu";
 
-export const LANGS: { id: Lang; label: string; name: string }[] = [
-  { id: "en", label: "EN", name: "English" },
-  { id: "hi", label: "हिं", name: "हिन्दी" },
-  { id: "gu", label: "ગુજ", name: "ગુજરાતી" },
+export const LANGS: { id: Lang; label: string; name: string; path: string }[] = [
+  { id: "en", label: "EN", name: "English", path: "/" },
+  { id: "hi", label: "हिं", name: "हिन्दी", path: "/hi" },
+  { id: "gu", label: "ગુજ", name: "ગુજરાતી", path: "/gu" },
 ];
 
 export type Copy = {
@@ -184,6 +184,14 @@ export type Copy = {
   a7: string;
   q8: string;
   a8: string;
+  qWhat: string;
+  aWhat: string;
+  qBuy: string;
+  aBuy: string;
+  qVeg: string;
+  aVeg: string;
+  metaTitle: string;
+  metaDescription: string;
   ph: string;
   p1: string;
   p1d: string;
@@ -389,6 +397,15 @@ export const TEXT: Record<Lang, Copy> = {
     a7: "No. They are planned to sit beside Indian home food, not to replace dal, roti, paneer, curd, eggs or the rest of the plate.",
     q8: "Should I stop my medicine if eating is hard?",
     a8: "Do not stop or change a medicine because of this page. Talk to the doctor who prescribed it. Seek care quickly if vomiting is severe or you cannot keep fluids down.",
+    qWhat: "What is Zunova?",
+    aWhat: "Zunova is an Indian nutrition brand by Girama Lifescience Pvt. Ltd. It is developing protein drinks, an electrolyte stick and a ginger lozenge for people who eat smaller meals.",
+    qBuy: "Where can I buy Zunova?",
+    aBuy: "Nowhere yet. Zunova is not on sale, online or in shops. People on the launch list will hear first on WhatsApp when it is ready.",
+    qVeg: "Is Zunova vegetarian?",
+    aVeg: "Yes, all four products are planned as vegetarian. The clear protein drink contains milk, and the plant protein drink contains soy.",
+    metaTitle: "Zunova | Light protein and hydration for smaller meals",
+    metaDescription:
+      "Light protein drinks, an electrolyte stick and a ginger lozenge, being made for Indian homes where meals are smaller. Join the free launch list.",
     ph: "How we use your details",
     p1: "What we keep",
     p1d: "Your name, WhatsApp number, city and email if you give them, language, consent date, and any optional answers you agree to share. Please do not send medicine names, doses, weight or lab reports.",
@@ -593,6 +610,15 @@ export const TEXT: Record<Lang, Copy> = {
     a7: "नहीं। ये भारतीय घर के खाने के साथ रहने के लिए हैं, दाल, रोटी, पनीर, दही, अंडे या बाकी थाली की जगह नहीं।",
     q8: "खाना मुश्किल हो तो क्या दवा बंद कर दूँ?",
     a8: "इस पेज की वजह से कोई दवा बंद या बदलें नहीं। जिस डॉक्टर ने दवा लिखी है, उनसे बात करें। अगर उल्टी तेज़ हो या पानी न टिके, जल्दी देखभाल लें।",
+    qWhat: "Zunova क्या है?",
+    aWhat: "Zunova, Girama Lifescience Pvt. Ltd. का एक भारतीय न्यूट्रिशन ब्रांड है। यह कम खाना खाने वालों के लिए प्रोटीन ड्रिंक, इलेक्ट्रोलाइट स्टिक और अदरक की लोज़ेंज बना रहा है।",
+    qBuy: "Zunova कहाँ से ख़रीदें?",
+    aBuy: "अभी कहीं नहीं। Zunova अभी ऑनलाइन या दुकानों में नहीं बिक रहा है। तैयार होते ही लॉन्च लिस्ट के लोगों को सबसे पहले WhatsApp पर बताया जाएगा।",
+    qVeg: "क्या Zunova शाकाहारी है?",
+    aVeg: "हाँ, चारों प्रोडक्ट शाकाहारी बनाने की योजना है। क्लियर प्रोटीन ड्रिंक में दूध है, और प्लांट प्रोटीन ड्रिंक में सोया है।",
+    metaTitle: "Zunova | छोटे खाने के लिए हल्का प्रोटीन और हाइड्रेशन",
+    metaDescription:
+      "हल्के प्रोटीन ड्रिंक, इलेक्ट्रोलाइट स्टिक और अदरक की लोज़ेंज, उन भारतीय घरों के लिए बनाए जा रहे हैं जहाँ खाना कम हो गया है। मुफ़्त लॉन्च लिस्ट में जुड़ें।",
     ph: "आपकी जानकारी का इस्तेमाल",
     p1: "हम क्या रखते हैं",
     p1d: "आपका नाम, WhatsApp नंबर, शहर और ईमेल अगर आप दें, भाषा, सहमति की तारीख़, और वे वैकल्पिक जवाब जिन्हें आप साझा करने को सहमत हों। कृपया दवा का नाम, डोज़, वज़न या लैब रिपोर्ट न भेजें।",
@@ -797,6 +823,15 @@ export const TEXT: Record<Lang, Copy> = {
     a7: "ના. આ ભારતીય ઘરના ભોજન સાથે રહેવા માટે છે, દાળ, રોટલી, પનીર, દહીં, ઈંડાં કે બાકીની થાળીની જગ્યાએ નહીં.",
     q8: "જમવું અઘરું હોય તો શું દવા બંધ કરું?",
     a8: "આ પેજને લીધે કોઈ દવા બંધ કે બદલશો નહીં. જે ડૉક્ટરે દવા લખી હોય તેમની સાથે વાત કરો. જો ઉલટી તીવ્ર હોય કે પાણી ન ટકે, જલદી સારવાર લો.",
+    qWhat: "Zunova શું છે?",
+    aWhat: "Zunova, Girama Lifescience Pvt. Ltd.ની એક ભારતીય ન્યુટ્રિશન બ્રાન્ડ છે. તે ઓછું જમનારા લોકો માટે પ્રોટીન ડ્રિંક, ઇલેક્ટ્રોલાઇટ સ્ટિક અને આદુની લોઝેન્જ બનાવી રહી છે.",
+    qBuy: "Zunova ક્યાંથી ખરીદી શકાય?",
+    aBuy: "હજી ક્યાંય નહીં. Zunova હજી ઓનલાઇન કે દુકાનોમાં વેચાતું નથી. તૈયાર થતાં જ લોન્ચ લિસ્ટના લોકોને સૌથી પહેલાં WhatsApp પર જણાવાશે.",
+    qVeg: "શું Zunova શાકાહારી છે?",
+    aVeg: "હા, ચારેય પ્રોડક્ટ શાકાહારી બનાવવાની યોજના છે. ક્લિયર પ્રોટીન ડ્રિંકમાં દૂધ છે, અને પ્લાન્ટ પ્રોટીન ડ્રિંકમાં સોયા છે.",
+    metaTitle: "Zunova | ઓછા ભોજન માટે હલકું પ્રોટીન અને હાઇડ્રેશન",
+    metaDescription:
+      "હલકા પ્રોટીન ડ્રિંક, ઇલેક્ટ્રોલાઇટ સ્ટિક અને આદુની લોઝેન્જ, એવાં ભારતીય ઘરો માટે બનાવાઈ રહ્યાં છે જ્યાં ભોજન ઓછું થયું છે. મફત લોન્ચ લિસ્ટમાં જોડાઓ.",
     ph: "તમારી માહિતીનો ઉપયોગ",
     p1: "અમે શું રાખીએ છીએ",
     p1d: "તમારું નામ, WhatsApp નંબર, શહેર અને ઈમેલ જો તમે આપો, ભાષા, સંમતિની તારીખ, અને જે વૈકલ્પિક જવાબો તમે શેર કરવા સંમત થાઓ. કૃપા કરીને દવાનું નામ, ડોઝ, વજન કે લેબ રિપોર્ટ ન મોકલો.",
@@ -818,3 +853,22 @@ export const TEXT: Record<Lang, Copy> = {
       "આ પેજ સામાન્ય માહિતી છે. આ તબીબી સલાહ નથી. કોઈ દવા કે ભોજનમાં ફેરફાર પહેલાં તમારા ડૉક્ટર સાથે વાત કરો.",
   },
 };
+
+// Order of the visible FAQ. The structured data uses the same list.
+export const FAQ_KEYS = [
+  ["qWhat", "aWhat"],
+  ["q1", "a1"],
+  ["qBuy", "aBuy"],
+  ["q2", "a2"],
+  ["qVeg", "aVeg"],
+  ["q3", "a3"],
+  ["q4", "a4"],
+  ["q5", "a5"],
+  ["q6", "a6"],
+  ["q7", "a7"],
+  ["q8", "a8"],
+] as const satisfies readonly (readonly [keyof Copy, keyof Copy])[];
+
+// Questions kept out of FAQ structured data and llms.txt.
+// q5 names GLP-1 medicines and is waiting for legal review.
+export const FAQ_SCHEMA_SKIP: readonly (keyof Copy)[] = ["q5"];

@@ -9,9 +9,13 @@
   --color-lilac: #cbbcd2;
   --color-mist: #f1edf1;
   --color-ink: #231f20;
-  --font-display: var(--font-red-hat-display), var(--font-anek-deva), var(--font-anek-guj),
+  /* Each page loads only its own Indic font. The fallbacks keep the list valid when a
+     font variable is not set (an unset var() would void the whole font-family). */
+  --font-display: var(--font-red-hat-display),
+    var(--font-anek-deva, "Noto Sans Devanagari"), var(--font-anek-guj, "Noto Sans Gujarati"),
     ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-red-hat-text), var(--font-anek-deva), var(--font-anek-guj),
+  --font-sans: var(--font-red-hat-text),
+    var(--font-anek-deva, "Noto Sans Devanagari"), var(--font-anek-guj, "Noto Sans Gujarati"),
     ui-sans-serif, system-ui, sans-serif;
 }
 

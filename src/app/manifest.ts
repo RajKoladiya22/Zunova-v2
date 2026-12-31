@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Zunova",
     short_name: "Zunova",
     description:
-      "Everyday protein, hydration and a ginger lozenge for Indian homes. Join the waitlist.",
+      "Light protein drinks, an electrolyte stick and a ginger lozenge, being made for Indian homes where meals are smaller.",
     start_url: "/",
     display: "standalone",
     background_color: "#F1EDF1",

@@ -21,7 +21,7 @@ import { ProblemsBento } from "@/components/ProblemsBento";
 import { WhoCards } from "@/components/WhoCards";
 import { SolutionsShowcase } from "@/components/SolutionsShowcase";
 import { FooterStrand, HeroStrand, ProblemsStrand } from "@/components/Strand";
-import { LANGS, TEXT, type Copy, type Lang } from "@/lib/copy";
+import { FAQ_KEYS, LANGS, TEXT, type Copy, type Lang } from "@/lib/copy";
 import { isEmail, normalizePhone } from "@/lib/phone";
 
 type Errors = {
@@ -46,29 +46,24 @@ const NEED_KEYS = [
   "needStrength",
 ] as const;
 
-function detectLang(): Lang {
-  if (typeof window === "undefined") return "en";
-  const fromQuery = new URLSearchParams(window.location.search).get("lang");
-  const stored = window.localStorage.getItem("zlang");
-  const guess = (fromQuery || stored || navigator.language || "en").slice(0, 2);
-  return guess === "hi" || guess === "gu" ? guess : "en";
+// Query string to carry over when switching language, so UTM tags survive.
+// "lang" is dropped because /?lang=hi redirects to /hi.
+function readSearch() {
+  const params = new URLSearchParams(window.location.search);
+  params.delete("lang");
+  const query = params.toString();
+  return query ? `?${query}` : "";
 }
 
-function subscribeLang() {
+function subscribeNothing() {
   return () => undefined;
 }
 
-export function WaitlistApp() {
-  const detected = useSyncExternalStore(subscribeLang, detectLang, () => "en" as Lang);
-  const [override, setOverride] = useState<Lang | null>(null);
+// Each language has its own server-rendered page (/, /hi, /gu), so the
+// language comes from the page, not from the browser.
+export function WaitlistApp({ lang }: { lang: Lang }) {
   const [joined, setJoined] = useState(false);
-  const lang = override ?? detected;
   const t = TEXT[lang];
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    window.localStorage.setItem("zlang", lang);
-  }, [lang]);
 
   return (
     <div className="flex min-h-full flex-col bg-mist text-deep">
@@ -78,7 +73,7 @@ export function WaitlistApp() {
       >
         {t.skip}
       </a>
-      <Header t={t} lang={lang} onLang={setOverride} />
+      <Header t={t} lang={lang} />
       <main className="flex-1">
         <Hero t={t} lang={lang} onJoined={() => setJoined(true)} />
         <Solutions t={t} />
@@ -95,15 +90,9 @@ export function WaitlistApp() {
   );
 }
 
-function Header({
-  t,
-  lang,
-  onLang,
-}: {
-  t: Copy;
-  lang: Lang;
-  onLang: (lang: Lang) => void;
-}) {
+function Header({ t, lang }: { t: Copy; lang: Lang }) {
+  const search = useSyncExternalStore(subscribeNothing, readSearch, () => "");
+
   return (
     <header className="sticky top-0 z-40 bg-deep pt-[env(safe-area-inset-top)] text-white">
       <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between gap-3 px-5 sm:px-8 lg:h-20">
@@ -116,21 +105,24 @@ function Header({
             role="group"
             aria-label={t.lang}
           >
-            {LANGS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                lang={item.id}
-                aria-pressed={lang === item.id}
-                aria-label={item.name}
-                onClick={() => onLang(item.id)}
-                className={`min-h-11 min-w-11 cursor-pointer rounded-full px-2.5 text-sm font-medium ${
-                  lang === item.id ? "bg-lilac text-deep" : "text-white"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+            {LANGS.map((item) => {
+              const current = lang === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`${item.path}${search}`}
+                  lang={item.id}
+                  hrefLang={item.id}
+                  aria-label={item.name}
+                  aria-current={current ? "page" : undefined}
+                  className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 text-sm font-medium ${
+                    current ? "bg-lilac text-deep" : "text-white"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
           <JoinLink
             href="#join"
@@ -172,7 +164,7 @@ function Hero({ t, lang, onJoined }: { t: Copy; lang: Lang; onJoined: () => void
               className="mt-10 hidden min-h-12 cursor-pointer items-center rounded-full bg-lilac px-7 text-base font-semibold text-plum hover:bg-white lg:inline-flex"
             />
           </div>
-          <WaitlistForm t={t} onJoined={onJoined} />
+          <WaitlistForm t={t} lang={lang} onJoined={onJoined} />
           <p className="max-w-[40em] text-sm text-lilac lg:col-span-2">{t.noteHealth}</p>
         </div>
       </section>
@@ -208,7 +200,7 @@ function CheckMark() {
   );
 }
 
-function WaitlistForm({ t, onJoined }: { t: Copy; onJoined: () => void }) {
+function WaitlistForm({ t, lang, onJoined }: { t: Copy; lang: Lang; onJoined: () => void }) {
   const doneRef = useRef<HTMLDivElement>(null);
   const detailsRef = useRef<HTMLDetailsElement>(null);
   const [name, setName] = useState("");
@@ -284,7 +276,7 @@ function WaitlistForm({ t, onJoined }: { t: Copy; onJoined: () => void }) {
           needs,
           consent,
           researchConsent,
-          lang: document.documentElement.lang,
+          lang,
           website,
         }),
       });
@@ -630,16 +622,7 @@ function Values({ t }: { t: Copy }) {
 }
 
 function Faq({ t }: { t: Copy }) {
-  const items = [
-    [t.q1, t.a1],
-    [t.q2, t.a2],
-    [t.q3, t.a3],
-    [t.q4, t.a4],
-    [t.q5, t.a5],
-    [t.q6, t.a6],
-    [t.q7, t.a7],
-    [t.q8, t.a8],
-  ];
+  const items = FAQ_KEYS.map(([question, answer]) => [t[question], t[answer]]);
   return (
     <section className="problems-bg">
       <div className="mx-auto grid w-full max-w-[1240px] gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-start lg:gap-16 lg:py-20">

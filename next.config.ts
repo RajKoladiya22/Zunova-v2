@@ -7,6 +7,26 @@ const nextConfig: NextConfig = {
   experimental: {
     // Hostinger's build sandbox blocks the loopback sockets Turbopack uses for PostCSS child processes.
     turbopackPluginRuntimeStrategy: "workerThreads",
+    // One 404 page for the whole site, needed because /, /hi and /gu have separate root layouts.
+    globalNotFound: true,
+  },
+  // Old language links (/?lang=hi) go to the real language pages. Other query values,
+  // such as UTM tags, are passed through.
+  async redirects() {
+    return [
+      {
+        source: "/",
+        has: [{ type: "query", key: "lang", value: "hi" }],
+        destination: "/hi",
+        permanent: true,
+      },
+      {
+        source: "/",
+        has: [{ type: "query", key: "lang", value: "gu" }],
+        destination: "/gu",
+        permanent: true,
+      },
+    ];
   },
   turbopack: {
     rules: {
