@@ -9,6 +9,13 @@ import {
 } from "react";
 import { Brandmark, Logo, PrimaryLogo } from "@/components/Logo";
 import { DaySteps } from "@/components/DaySteps";
+import {
+  JoinLink,
+  JoinSubmit,
+  readJoinFlight,
+  type JoinFlightOrigin,
+  type JoinPhase,
+} from "@/components/JoinButton";
 import { ValuesCards } from "@/components/ValuesCards";
 import { ProblemsBento } from "@/components/ProblemsBento";
 import { WhoCards } from "@/components/WhoCards";
@@ -125,12 +132,11 @@ function Header({
               </button>
             ))}
           </div>
-          <a
+          <JoinLink
             href="#join"
+            label={t.navJoin}
             className="hidden min-h-11 cursor-pointer items-center rounded-full bg-lilac px-5 text-sm font-semibold text-plum md:inline-flex"
-          >
-            {t.navJoin}
-          </a>
+          />
         </div>
       </div>
     </header>
@@ -149,12 +155,11 @@ function Hero({ t }: { t: Copy }) {
             {t.h1}
           </h1>
           <p className="mt-4 max-w-[34em] text-mist">{t.sub}</p>
-          <a
+          <JoinLink
             href="#join"
+            label={t.go}
             className="mt-10 hidden min-h-12 cursor-pointer items-center rounded-full bg-lilac px-7 text-base font-semibold text-plum hover:bg-white md:inline-flex"
-          >
-            {t.go}
-          </a>
+          />
           <p className="mt-8 max-w-[40em] text-sm text-lilac">{t.noteHealth}</p>
         </div>
         <WaitlistForm t={t} />
@@ -177,7 +182,8 @@ function WaitlistForm({ t }: { t: Copy }) {
   const [researchConsent, setResearchConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [sending, setSending] = useState(false);
+  const [phase, setPhase] = useState<JoinPhase>("idle");
+  const [flight, setFlight] = useState<JoinFlightOrigin | null>(null);
   const [done, setDone] = useState<"saved" | "preview" | null>(null);
 
   const researchOpen = Boolean(role || stage || diet || needs.length);
@@ -208,8 +214,9 @@ function WaitlistForm({ t }: { t: Copy }) {
       return;
     }
 
-    setSending(true);
+    setPhase("pending");
     setErrors({});
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     try {
       const response = await fetch("/api/waitlist", {
         method: "POST",
@@ -231,12 +238,19 @@ function WaitlistForm({ t }: { t: Copy }) {
       });
       const data = (await response.json()) as { ok?: boolean; preview?: boolean };
       if (!response.ok || !data.ok) throw new Error("save");
+      if (!reduce) {
+        setPhase("success");
+        setFlight(readJoinFlight());
+        await new Promise((resolve) => window.setTimeout(resolve, 1750));
+      }
+      setFlight(null);
       setDone(data.preview ? "preview" : "saved");
       requestAnimationFrame(() => doneRef.current?.focus());
     } catch {
+      setFlight(null);
+      setPhase("error");
       setErrors({ send: t.eSend });
-    } finally {
-      setSending(false);
+      window.setTimeout(() => setPhase("idle"), 900);
     }
   }
 
@@ -406,13 +420,7 @@ function WaitlistForm({ t }: { t: Copy }) {
         />
       </div>
 
-      <button
-        type="submit"
-        disabled={sending}
-        className="mt-5 flex min-h-12 w-full cursor-pointer items-center justify-center rounded-full bg-plum px-5 text-lg font-semibold text-white disabled:cursor-wait disabled:opacity-60"
-      >
-        {sending ? t.sending : t.go}
-      </button>
+      <JoinSubmit label={t.go} pendingLabel={t.sending} phase={phase} flight={flight} />
       {errors.send ? (
         <p role="alert" className="mt-3 text-sm font-semibold text-plum">
           {errors.send}
@@ -713,12 +721,11 @@ function MobileBar({ t }: { t: Copy }) {
   if (!visible) return null;
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 bg-white/95 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
-      <a
+      <JoinLink
         href="#join"
+        label={t.go}
         className="flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-plum text-base font-semibold text-white"
-      >
-        {t.go}
-      </a>
+      />
     </div>
   );
 }
