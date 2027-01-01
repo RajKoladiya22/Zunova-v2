@@ -6,8 +6,6 @@ import { LANGS, langInfo, type Lang } from "@/lib/langs";
 export const SITE_URL = "https://zunovacare.com";
 const EMAIL = "info@zunovacare.com";
 const INSTAGRAM_URL = "https://www.instagram.com/zunova.health/";
-const OG_IMAGE = { url: "/og.png", width: 1200, height: 630 };
-const OG_ALT = "Zunova: Good nutrition, even on small meals";
 
 export function pagePath(lang: Lang) {
   return langInfo(lang).path;
@@ -25,6 +23,18 @@ function languageAlternates(toUrl: (lang: Lang) => string) {
 }
 
 export const sitemapAlternates = () => languageAlternates(pageUrl);
+
+// Image shown when a page is shared on WhatsApp, Facebook or X, with that page's headline.
+// The files in public/og/ are made by scripts/og-images.mjs: run it again when a headline
+// changes. English uses public/og.png, which that script does not touch.
+function ogImage(lang: Lang) {
+  return {
+    url: lang === "en" ? "/og.png" : `/og/${lang}.png`,
+    width: 1200,
+    height: 630,
+    alt: `Zunova: ${TEXT[lang].h1}`,
+  };
+}
 
 // Shared by the English and the other-language root layouts.
 export const baseMetadata: Metadata = {
@@ -53,6 +63,7 @@ export const siteViewport: Viewport = {
 
 export function pageMetadata(lang: Lang): Metadata {
   const t = TEXT[lang];
+  const image = ogImage(lang);
   return {
     title: t.metaTitle,
     description: t.metaDescription,
@@ -80,13 +91,13 @@ export function pageMetadata(lang: Lang): Metadata {
       locale: langInfo(lang).ogLocale,
       alternateLocale: LANGS.filter((item) => item.id !== lang).map((item) => item.ogLocale),
       type: "website",
-      images: [{ ...OG_IMAGE, type: "image/png", alt: OG_ALT }],
+      images: [{ ...image, type: "image/png" }],
     },
     twitter: {
       card: "summary_large_image",
       title: t.metaTitle,
       description: t.metaDescription,
-      images: [{ url: OG_IMAGE.url, alt: OG_ALT }],
+      images: [{ url: image.url, alt: image.alt }],
     },
   };
 }
@@ -99,6 +110,7 @@ export function pageJsonLd(lang: Lang) {
   const pageId = `${pagePath(lang) === "/" ? `${SITE_URL}/` : url}#webpage`;
   const orgId = `${SITE_URL}/#organization`;
   const siteId = `${SITE_URL}/#website`;
+  const image = ogImage(lang);
 
   const faq = FAQ_KEYS.filter(([question]) => !FAQ_SCHEMA_SKIP.includes(question)).map(
     ([question, answer]) => ({
@@ -148,9 +160,9 @@ export function pageJsonLd(lang: Lang) {
         about: { "@id": orgId },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: `${SITE_URL}${OG_IMAGE.url}`,
-          width: OG_IMAGE.width,
-          height: OG_IMAGE.height,
+          url: `${SITE_URL}${image.url}`,
+          width: image.width,
+          height: image.height,
         },
       },
       {

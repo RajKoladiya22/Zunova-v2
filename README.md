@@ -57,8 +57,9 @@ The header switch shows English, Hindi and Gujarati. The footer lists all eight 
 - The list of languages is in `src/lib/langs.ts`.
 - Copy is in `src/lib/copy.ts` (English, Hindi, Gujarati) and `src/lib/translations/` (the other five). The five newer translations were drafted by AI and need a native speaker's check.
 - Titles, descriptions, hreflang and structured data are built from the copy in `src/lib/seo.ts`.
+- Each page has its own share image (WhatsApp, Facebook, X) showing its headline: `public/og.png` for English and `public/og/<code>.png` for the others. They are fixed files, so **after changing a headline (`h1`), run `node scripts/og-images.mjs`** and check the new images. The script needs Google Chrome and does not change the English image.
 
-To add another language: add it to `src/lib/langs.ts`, add its copy file in `src/lib/translations/` and list it in `TEXT` in `src/lib/copy.ts`, add its font in `src/fonts/indic.ts`, add it to `LANG_LABELS` in `google-apps-script/Code.gs`, and add it to the page list in `public/llms.txt`.
+To add another language: add it to `src/lib/langs.ts`, add its copy file in `src/lib/translations/` and list it in `TEXT` in `src/lib/copy.ts`, add its font in `src/fonts/indic.ts` and `scripts/og-images.mjs`, run that script to make its share image, add it to `LANG_LABELS` in `google-apps-script/Code.gs`, and add it to the page list in `public/llms.txt`.
 
 ## Search and AI files
 
