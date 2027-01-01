@@ -127,8 +127,8 @@ export function pageJsonLd(lang: Lang) {
         "@type": "Organization",
         "@id": orgId,
         name: "Zunova",
-        legalName: "Girama Lifescience Pvt. Ltd.",
-        url: SITE_URL,
+        parentOrganization: { "@type": "Organization", name: "Girama Lifescience Pvt. Ltd." },
+        url: `${SITE_URL}/`,
         description: t.aWhat,
         logo: {
           "@type": "ImageObject",

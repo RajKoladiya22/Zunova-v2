@@ -9,9 +9,9 @@ export type PathLang = Exclude<Lang, "en">;
 
 export type LangInfo = {
   id: Lang;
-  /** Native name, shown in the footer language list. */
+  /** Native name, shown in the header language menu and the footer list. */
   name: string;
-  /** Short label for the header switch. Only languages with a label appear in the header. */
+  /** Short label for the header switch. Languages without one are in the menu next to it. */
   label?: string;
   /** Page address. */
   path: string;
@@ -25,7 +25,6 @@ export const LANGS: readonly LangInfo[] = [
   { id: "en", name: "English", label: "EN", path: "/", tag: "en-IN", ogLocale: "en_IN" },
   { id: "hi", name: "हिन्दी", label: "हिं", path: "/hi", tag: "hi-IN", ogLocale: "hi_IN" },
   { id: "gu", name: "ગુજરાતી", label: "ગુજ", path: "/gu", tag: "gu-IN", ogLocale: "gu_IN" },
-  // Footer only.
   { id: "mr", name: "मराठी", path: "/mr", tag: "mr-IN", ogLocale: "mr_IN" },
   { id: "pa", name: "ਪੰਜਾਬੀ", path: "/pa", tag: "pa-IN", ogLocale: "pa_IN" },
   { id: "ml", name: "മലയാളം", path: "/ml", tag: "ml-IN", ogLocale: "ml_IN" },

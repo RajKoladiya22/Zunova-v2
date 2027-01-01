@@ -48,10 +48,12 @@ function clamp01(n: number) {
 }
 
 function PreviewPanel({
+  t,
   index,
   active,
   background,
 }: {
+  t: Copy;
   index: number;
   active: boolean;
   background: string;
@@ -62,7 +64,7 @@ function PreviewPanel({
       style={{ opacity: active ? 1 : 0 }}
       aria-hidden={!active}
     >
-      <PackScene index={index} background={background} />
+      <PackScene t={t} index={index} background={background} />
     </div>
   );
 }
@@ -177,6 +179,7 @@ export function SolutionsShowcase({ t }: { t: Copy }) {
             {steps.map((step, index) => (
               <PreviewPanel
                 key={step.title}
+                t={t}
                 index={index}
                 active={active === index}
                 background={THEMES[index].bg}
@@ -226,7 +229,7 @@ export function SolutionsShowcase({ t }: { t: Copy }) {
               style={{ borderColor: theme.line }}
             >
               <div className="relative mb-6 lg:hidden">
-                <PackScene index={index} background={THEMES[index].bg} />
+                <PackScene t={t} index={index} background={THEMES[index].bg} />
               </div>
               <p className="text-sm font-semibold tracking-wide" style={{ color: theme.accent }}>
                 {String(index + 1).padStart(2, "0")}
