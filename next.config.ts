@@ -10,24 +10,9 @@ const nextConfig: NextConfig = {
     // One 404 page for the whole site, needed because /, /hi and /gu have separate root layouts.
     globalNotFound: true,
   },
-  // Old language links (/?lang=hi) go to the real language pages, and /en goes to the
-  // English page at /. Other query values, such as UTM tags, are passed through.
+  // Old language links (/?lang=hi) are redirected in src/proxy.ts.
   async redirects() {
-    return [
-      { source: "/en", destination: "/", permanent: true },
-      {
-        source: "/",
-        has: [{ type: "query", key: "lang", value: "hi" }],
-        destination: "/hi",
-        permanent: true,
-      },
-      {
-        source: "/",
-        has: [{ type: "query", key: "lang", value: "gu" }],
-        destination: "/gu",
-        permanent: true,
-      },
-    ];
+    return [{ source: "/en", destination: "/", permanent: true }];
   },
   turbopack: {
     rules: {

@@ -194,6 +194,11 @@ export type Copy = {
   aVeg: string;
   metaTitle: string;
   metaDescription: string;
+  /** Alt text for the four pack images. Describes the picture only, no product claims. */
+  altTub: string;
+  altBottle: string;
+  altPouch: string;
+  altRange: string;
   ph: string;
   p1: string;
   p1d: string;
@@ -405,6 +410,10 @@ export const TEXT: Record<Lang, Copy> = {
     aBuy: "Nowhere yet. Zunova is not on sale, online or in shops. People on the launch list will hear first on WhatsApp when it is ready.",
     qVeg: "Is Zunova vegetarian?",
     aVeg: "Yes, all four products are planned as vegetarian. The clear protein drink contains milk, and the plant protein drink contains soy.",
+    altTub: "Zunova day tub and daily sachet",
+    altBottle: "Zunova bottle",
+    altPouch: "Zunova refill pouch",
+    altRange: "Zunova packaging arranged together",
     metaTitle: "Zunova | Light protein and hydration for smaller meals",
     metaDescription:
       "Light protein drinks, an electrolyte stick and a ginger lozenge, being made for Indian homes where meals are smaller. Join the free launch list.",
@@ -618,6 +627,10 @@ export const TEXT: Record<Lang, Copy> = {
     aBuy: "अभी कहीं नहीं। Zunova अभी ऑनलाइन या दुकानों में नहीं बिक रहा है। तैयार होते ही लॉन्च लिस्ट के लोगों को सबसे पहले WhatsApp पर बताया जाएगा।",
     qVeg: "क्या Zunova शाकाहारी है?",
     aVeg: "हाँ, चारों प्रोडक्ट शाकाहारी बनाने की योजना है। क्लियर प्रोटीन ड्रिंक में दूध है, और प्लांट प्रोटीन ड्रिंक में सोया है।",
+    altTub: "Zunova का डे टब और रोज़ का सैशे",
+    altBottle: "Zunova की बोतल",
+    altPouch: "Zunova का रिफ़िल पाउच",
+    altRange: "एक साथ रखे Zunova के पैक",
     metaTitle: "Zunova | छोटे खाने के लिए हल्का प्रोटीन और हाइड्रेशन",
     metaDescription:
       "हल्के प्रोटीन ड्रिंक, इलेक्ट्रोलाइट स्टिक और अदरक की लोज़ेंज, उन भारतीय घरों के लिए बनाए जा रहे हैं जहाँ खाना कम हो गया है। मुफ़्त लॉन्च लिस्ट में जुड़ें।",
@@ -831,6 +844,10 @@ export const TEXT: Record<Lang, Copy> = {
     aBuy: "હજી ક્યાંય નહીં. Zunova હજી ઓનલાઇન કે દુકાનોમાં વેચાતું નથી. તૈયાર થતાં જ લોન્ચ લિસ્ટના લોકોને સૌથી પહેલાં WhatsApp પર જણાવાશે.",
     qVeg: "શું Zunova શાકાહારી છે?",
     aVeg: "હા, ચારેય પ્રોડક્ટ શાકાહારી બનાવવાની યોજના છે. ક્લિયર પ્રોટીન ડ્રિંકમાં દૂધ છે, અને પ્લાન્ટ પ્રોટીન ડ્રિંકમાં સોયા છે.",
+    altTub: "Zunovaનો ડે ટબ અને રોજનું સેશે",
+    altBottle: "Zunovaની બોટલ",
+    altPouch: "Zunovaનું રિફિલ પાઉચ",
+    altRange: "એકસાથે ગોઠવેલા Zunovaના પેક",
     metaTitle: "Zunova | ઓછા ભોજન માટે હલકું પ્રોટીન અને હાઇડ્રેશન",
     metaDescription:
       "હલકા પ્રોટીન ડ્રિંક, ઇલેક્ટ્રોલાઇટ સ્ટિક અને આદુની લોઝેન્જ, એવાં ભારતીય ઘરો માટે બનાવાઈ રહ્યાં છે જ્યાં ભોજન ઓછું થયું છે. મફત લોન્ચ લિસ્ટમાં જોડાઓ.",

@@ -23,7 +23,7 @@ import { SolutionsShowcase } from "@/components/SolutionsShowcase";
 import { FooterStrand, HeroStrand, ProblemsStrand } from "@/components/Strand";
 import type { Copy } from "@/lib/copy";
 import { FAQ_KEYS } from "@/lib/faq";
-import { LANGS, type Lang } from "@/lib/langs";
+import { LANGS, langInfo, type Lang } from "@/lib/langs";
 import { isEmail, normalizePhone } from "@/lib/phone";
 
 type Errors = {
@@ -111,7 +111,7 @@ function Header({ t, lang }: { t: Copy; lang: Lang }) {
             role="group"
             aria-label={t.lang}
           >
-            {/* Languages with a short label sit here; the full list is in the footer. */}
+            {/* Languages with a short label sit here; the menu next to them lists all of them. */}
             {LANGS.filter((item) => item.label).map((item) => {
               const current = lang === item.id;
               return (
@@ -123,13 +123,14 @@ function Header({ t, lang }: { t: Copy; lang: Lang }) {
                   aria-label={item.name}
                   aria-current={current ? "page" : undefined}
                   className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 text-sm font-medium ${
-                    current ? "bg-lilac text-deep" : "text-white"
+                    current ? "bg-lilac text-deep" : "text-white max-[359px]:hidden"
                   }`}
                 >
                   {item.label}
                 </a>
               );
             })}
+            <LanguageMenu t={t} lang={lang} search={search} />
           </div>
           <JoinLink
             href="#join"
@@ -139,6 +140,82 @@ function Header({ t, lang }: { t: Copy; lang: Lang }) {
         </div>
       </div>
     </header>
+  );
+}
+
+// Every language as a plain link, in a native <details> so the links are in the page HTML
+// and the menu opens without JavaScript. The script only closes it again.
+function LanguageMenu({ t, lang, search }: { t: Copy; lang: Lang; search: string }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const onPointerDown = (event: PointerEvent) => {
+      const menu = ref.current;
+      if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      const menu = ref.current;
+      if (event.key !== "Escape" || !menu?.open) return;
+      const hadFocus = menu.contains(document.activeElement);
+      menu.open = false;
+      if (hadFocus) menu.querySelector("summary")?.focus();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  return (
+    <details
+      ref={ref}
+      className="group relative"
+      onBlur={(event) => {
+        // Close when keyboard focus moves on. Safari reports no target on a mouse click.
+        const next = event.relatedTarget;
+        if (next && !event.currentTarget.contains(next)) event.currentTarget.open = false;
+      }}
+    >
+      <summary
+        aria-label={t.lang}
+        className={`flex min-h-11 min-w-8 cursor-pointer list-none items-center justify-center rounded-full sm:min-w-11 [&::-webkit-details-marker]:hidden ${
+          langInfo(lang).label ? "text-white" : "bg-lilac text-deep"
+        }`}
+      >
+        <svg viewBox="0 0 20 20" className="h-4 w-4 group-open:rotate-180" aria-hidden="true">
+          <path
+            d="M5 7.5 10 12.5 15 7.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </summary>
+      <ul className="absolute right-0 top-full mt-3 grid w-max grid-cols-2 gap-1 rounded-[22px] bg-tide p-2 shadow-lg">
+        {LANGS.map((item) => {
+          const current = lang === item.id;
+          return (
+            <li key={item.id}>
+              <a
+                href={`${item.path}${search}`}
+                lang={item.id}
+                hrefLang={item.tag}
+                aria-current={current ? "page" : undefined}
+                className={`flex min-h-11 items-center rounded-full px-4 text-sm font-medium ${
+                  current ? "bg-lilac text-deep" : "text-white hover:bg-deep"
+                }`}
+              >
+                {item.name}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 }
 
